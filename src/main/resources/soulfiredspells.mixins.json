@@ -1,0 +1,38 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.vomiter.soulfiredspells.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "client.SpinAttackModelMixin",
+    "client.particle.ClientEventMixin",
+    "core.AbstractSpellMixin",
+    "core.DamageSourcesMixin",
+    "core.EntityMixin",
+    "core.MagicManagerMixin",
+    "core.ServerLevelMixin",
+    "core.SpellDamageSourceMixin",
+    "explosion.ExplosionMixin",
+    "explosion.FieryExplosionPacketAccessor",
+    "explosion.PacketDistributorMixin",
+    "spell.BlazeStormSpellMixin",
+    "spell.HeatSurgeSpellMixin",
+    "spell.RaiseHellAOEMixin",
+    "spell.burning_dash.BurningDashEffectMixin",
+    "spell.burning_dash.BurningDashSpellMixin",
+    "spell.fire_breath.FireBreathProjectileAccessor",
+    "spell.fire_breath.FireBreathProjectileMixin",
+    "spell.fire_breath.FireBreathSpellMixin"
+  ],
+  "client": [
+    "client.ClientLevelMixin",
+    "client.SpriteResourceLoaderMixin",
+    "client.particle.ParticleEngineMixin",
+    "client.particle.ParticleMixin",
+    "client.renderer.FireArrowRendererMixin",
+    "client.renderer.SoulMagmaBallRendererMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

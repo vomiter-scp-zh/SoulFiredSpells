@@ -1,0 +1,99 @@
+package com.vomiter.soulfiredspells.registry;
+
+import com.mojang.serialization.MapCodec;
+import com.vomiter.soulfiredspells.SoulFiredSpells;
+import com.vomiter.soulfiredspells.client.texture.SoulFirePalette;
+import io.redspace.ironsspellbooks.particle.BlastwaveParticleOptions;
+import io.redspace.ironsspellbooks.particle.FlameStrikeParticleOptions;
+import io.redspace.ironsspellbooks.particle.SparkParticleOptions;
+import io.redspace.ironsspellbooks.util.ParticleHelper;
+import org.joml.Vector3f;
+import io.redspace.ironsspellbooks.registries.ParticleRegistry;
+import net.minecraft.core.particles.ParticleOptions;
+import net.minecraft.core.particles.ParticleType;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.core.particles.SimpleParticleType;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.network.codec.StreamCodec;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.registries.DeferredHolder;
+import net.neoforged.neoforge.registries.DeferredRegister;
+
+public final class SFSParticles {
+    private static final DeferredRegister<ParticleType<?>> TYPES =
+            DeferredRegister.create(Registries.PARTICLE_TYPE, SoulFiredSpells.MODID);
+    public static final DeferredHolder<ParticleType<?>, SimpleParticleType> FIRE = simple("soul_cast_fire");
+    public static final DeferredHolder<ParticleType<?>, SimpleParticleType> FIRE_EMITTER = simple("soul_cast_fire_emitter");
+    public static final DeferredHolder<ParticleType<?>, SimpleParticleType> EMBERS = simple("soul_cast_embers");
+    public static final DeferredHolder<ParticleType<?>, SimpleParticleType> FIERY_SMOKE = simple("soul_cast_fiery_smoke");
+    public static final DeferredHolder<ParticleType<?>, SimpleParticleType> FLAME = simple("soul_cast_flame");
+    public static final DeferredHolder<ParticleType<?>, SimpleParticleType> LAVA = simple("soul_cast_lava");
+    public static final DeferredHolder<ParticleType<?>, ParticleType<FlameStrikeParticleOptions>> STRIKE =
+            TYPES.register("soul_cast_flame_strike", () -> new ParticleType<FlameStrikeParticleOptions>(false) {
+                @Override
+                public MapCodec<FlameStrikeParticleOptions> codec() {
+                    return FlameStrikeParticleOptions.MAP_CODEC.xmap(SoulStrike::new, strike -> strike);
+                }
+
+                @Override
+                public StreamCodec<? super RegistryFriendlyByteBuf, FlameStrikeParticleOptions> streamCodec() {
+                    return FlameStrikeParticleOptions.STREAM_CODEC.map(SoulStrike::new, strike -> strike);
+                }
+            });
+
+    private static DeferredHolder<ParticleType<?>, SimpleParticleType> simple(String id) {
+        return TYPES.register(id, () -> new SimpleParticleType(false));
+    }
+
+    private SFSParticles() {
+    }
+
+    public static void register(IEventBus bus) {
+        TYPES.register(bus);
+    }
+
+    public static ParticleType<?> convertSimpleType(ParticleType<?> type) {
+        if (type == ParticleRegistry.DRAGON_FIRE_PARTICLE.get()) return FIRE.get();
+        if (type == ParticleRegistry.FIRE_PARTICLE.get()) return FIRE_EMITTER.get();
+        if (type == ParticleRegistry.EMBER_PARTICLE.get()) return EMBERS.get();
+        if (type == ParticleRegistry.FIERY_SMOKE_PARTICLE.get()) return FIERY_SMOKE.get();
+        if (type == ParticleTypes.FLAME) return FLAME.get();
+        if (type == ParticleTypes.LAVA) return LAVA.get();
+        return type;
+    }
+
+    public static ParticleOptions convert(ParticleOptions options) {
+        if (options instanceof FlameStrikeParticleOptions strike && !(options instanceof SoulStrike)) {
+            return new SoulStrike(strike);
+        }
+        if (options instanceof BlastwaveParticleOptions blast) {
+            return new BlastwaveParticleOptions(mapColor(blast.getColor()), blast.getScale());
+        }
+        if (options == ParticleHelper.FIERY_SPARKS && options instanceof SparkParticleOptions spark) {
+            return new SparkParticleOptions(mapColor(spark.color));
+        }
+        if (options instanceof SimpleParticleType type && convertSimpleType(type) instanceof SimpleParticleType converted) {
+            return converted;
+        }
+        return options;
+    }
+
+    private static Vector3f mapColor(Vector3f color) {
+        int abgr = 0xFF000000 | Math.round(color.x * 255) | (Math.round(color.y * 255) << 8)
+                | (Math.round(color.z * 255) << 16);
+        int mapped = SoulFirePalette.recolorAbgr(abgr);
+        return new Vector3f((mapped & 255) / 255f, ((mapped >>> 8) & 255) / 255f, ((mapped >>> 16) & 255) / 255f);
+    }
+
+    private static final class SoulStrike extends FlameStrikeParticleOptions {
+        private SoulStrike(FlameStrikeParticleOptions original) {
+            super(original.xf, original.yf, original.zf, original.mirror, original.vertical, original.scale);
+        }
+
+        @Override
+        public ParticleType<FlameStrikeParticleOptions> getType() {
+            return STRIKE.get();
+        }
+    }
+}
