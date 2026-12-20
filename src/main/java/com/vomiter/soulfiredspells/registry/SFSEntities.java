@@ -54,7 +54,7 @@ public final class SFSEntities {
             add("fire_eruption", EntityRegistry.FIRE_ERUPTION_AOE, SoulFireEruptionAOE::new, 4, .8F, 64);
 
     public static final DeferredHolder<EntityType<?>, EntityType<WallOfFireEntity>> SOUL_WALL_OF_FIRE =
-            add("wall_of_fire", EntityRegistry.WALL_OF_FIRE_ENTITY, WallOfFireEntity::new, 10, 1, 64);
+            add("wall_of_fire", EntityRegistry.WALL_OF_FIRE_ENTITY, SoulWallOfFireEntity::new, 10, 1, 64);
 
     private SFSEntities() {}
 

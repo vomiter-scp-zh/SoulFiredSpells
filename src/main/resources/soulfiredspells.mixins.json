@@ -17,12 +17,14 @@
     "explosion.PacketDistributorMixin",
     "spell.BlazeStormSpellMixin",
     "spell.HeatSurgeSpellMixin",
+    "spell.wall_of_fire.WallOfFireSpellMixin",
     "spell.RaiseHellAOEMixin",
     "spell.burning_dash.BurningDashEffectMixin",
     "spell.burning_dash.BurningDashSpellMixin",
     "spell.fire_breath.FireBreathProjectileAccessor",
     "spell.fire_breath.FireBreathProjectileMixin",
-    "spell.fire_breath.FireBreathSpellMixin"
+    "spell.fire_breath.FireBreathSpellMixin",
+    "spell.wall_of_fire.WallOfFireEntityAccessor"
   ],
   "client": [
     "client.ClientLevelMixin",
