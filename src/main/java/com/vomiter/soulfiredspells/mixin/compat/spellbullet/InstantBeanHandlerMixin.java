@@ -1,9 +1,8 @@
-package com.vomiter.soulfiredspells.mixin.compat;
+package com.vomiter.soulfiredspells.mixin.compat.spellbullet;
 
 import com.ironsspellbullet.spell.InstantBeamHandler;
 import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
-import com.vomiter.soulfiredspells.common.conversion.SFSFlag;
 import com.vomiter.soulfiredspells.common.conversion.SoulConversionHelpers;
 import io.redspace.ironsspellbooks.api.spells.AbstractSpell;
 import io.redspace.ironsspellbooks.entity.spells.AbstractConeProjectile;

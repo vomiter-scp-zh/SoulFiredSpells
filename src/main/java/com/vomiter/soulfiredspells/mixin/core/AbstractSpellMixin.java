@@ -18,7 +18,7 @@ public class AbstractSpellMixin {
     @WrapMethod(method = "castSpell")
     private void sfs$castSpell(Level world, int spellLevel, ServerPlayer serverPlayer, CastSource castSource, boolean triggerCooldown, Operation<Void> original){
         var spell = (AbstractSpell) (Object) this;
-        boolean soulConversion = SoulConversionHelpers.isFireMagic(spell)
+        boolean soulConversion = SoulConversionHelpers.canConvertFireMagic(spell)
                 && SoulConversionHelpers.findSoulFlameConverter(serverPlayer).isPresent();
         try(var ignore = SFSFlag.enter(soulConversion)){
             original.call(world, spellLevel, serverPlayer, castSource, triggerCooldown);
@@ -29,7 +29,7 @@ public class AbstractSpellMixin {
     private void sfs$consumeConverterDurability(Level world, int spellLevel, ServerPlayer serverPlayer, CastSource castSource, boolean triggerCooldown, CallbackInfo ci){
         if (SFSFlag.shouldConvert()) {
             SoulConversionHelpers.findSoulFlameConverter(serverPlayer).ifPresent(
-                    slotResult -> SoulConversionHelpers.consumeConverterDurability(serverPlayer.serverLevel(), serverPlayer, slotResult)
+                    slotResult -> SoulConversionHelpers.consumeConverterDurability(serverPlayer.serverLevel(), serverPlayer, slotResult, (AbstractSpell) (Object) this)
             );
         }
     }

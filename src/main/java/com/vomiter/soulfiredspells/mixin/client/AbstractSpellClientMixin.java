@@ -15,7 +15,7 @@ public abstract class AbstractSpellClientMixin {
     @WrapMethod(method = "getSpellIconResource")
     private ResourceLocation sfs$getSpellIconResource(Operation<ResourceLocation> original){
         var originalResource = original.call();
-        if (!SFSClientConfig.RECOLOR_SPELL_ICONS.get() || !SoulConversionHelpers.isFireMagic((AbstractSpell) (Object) this)) {
+        if (!SFSClientConfig.RECOLOR_SPELL_ICONS.get() || !SoulConversionHelpers.canConvertFireMagic((AbstractSpell) (Object) this)) {
             return originalResource;
         }
         var player = Minecraft.getInstance().player;

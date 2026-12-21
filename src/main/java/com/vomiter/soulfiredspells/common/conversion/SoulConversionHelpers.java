@@ -7,7 +7,6 @@ import com.vomiter.soulfiredspells.registry.SFSEntities;
 import com.vomiter.soulfiredspells.registry.SFSParticles;
 import com.vomiter.soulfiredspells.registry.SFSRegistries;
 import io.redspace.ironsspellbooks.api.magic.MagicData;
-import io.redspace.ironsspellbooks.api.registry.SchoolRegistry;
 import io.redspace.ironsspellbooks.api.spells.AbstractSpell;
 import io.redspace.ironsspellbooks.api.util.Utils;
 import io.redspace.ironsspellbooks.player.SpinAttackType;
@@ -42,21 +41,30 @@ public final class SoulConversionHelpers {
     private SoulConversionHelpers() {}
 
     public static void interuptFireMagic(ServerPlayer player) {
-        if (isCastingFire(MagicData.getPlayerMagicData(player))) {
+        if (isCastingConvertableFireMagic(MagicData.getPlayerMagicData(player))) {
             Utils.serverSideCancelCast(player);
         }
     }
 
-    private static boolean isCastingFire(MagicData data) {
-        return data.isCasting() && isFireMagic(data.getCastingSpell().getSpell());
+    private static boolean isCastingConvertableFireMagic(MagicData data) {
+        return data.isCasting() && canConvertFireMagic(data.getCastingSpell().getSpell());
     }
 
-    public static boolean isFireMagic(AbstractSpell spell) {
-        return spell.getSchoolType() == SchoolRegistry.FIRE.get();
+    public static boolean canConvertFireMagic(AbstractSpell spell) {
+        if (!SFSServerConfig.SPEC.isLoaded()) {
+            return false;
+        }
+        String id = spell.getSpellResource().toString();
+        return convertsWithoutDurabilityCost(id) || SFSServerConfig.CONVERTABLE_FIRE_MAGIC.get().contains(id);
     }
 
-    public static void consumeConverterDurability(ServerLevel level, LivingEntity caster, SlotResult converter) {
+    private static boolean convertsWithoutDurabilityCost(String spellId) {
+        return SFSServerConfig.CONVERTABLE_FIRE_MAGIC_WITHOUT_DURABILITY_COST.get().contains(spellId);
+    }
+
+    public static void consumeConverterDurability(ServerLevel level, LivingEntity caster, SlotResult converter, AbstractSpell spell) {
         if (!SFSServerConfig.CONSUME_CONVERTER_DURABILITY.get()
+                || convertsWithoutDurabilityCost(spell.getSpellResource().toString())
                 || (caster instanceof Player player && player.hasInfiniteMaterials())) {
             return;
         }

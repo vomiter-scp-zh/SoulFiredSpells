@@ -1,4 +1,4 @@
-package com.vomiter.soulfiredspells.mixin.compat;
+package com.vomiter.soulfiredspells.mixin.compat.spellbullet;
 
 import com.ironsspellbullet.component.SpellChamberData;
 import com.ironsspellbullet.event.GunplayEvents;
@@ -38,10 +38,10 @@ public class GunPlayEventMixin {
         var projectile = profile.components().getOrDefault(LAUNCHED_AS_PROJECTILE);
         if (projectile) return;
         if (spell != null && spell.hasSpell()
-                && SoulConversionHelpers.isFireMagic(spell.getSpell())
+                && SoulConversionHelpers.canConvertFireMagic(spell.getSpell())
                 && event.getEntity().level() instanceof ServerLevel serverLevel){
             SoulConversionHelpers.findSoulFlameConverter(event.getEntity()).ifPresent(slotResult -> {
-                SoulConversionHelpers.consumeConverterDurability(serverLevel, event.getEntity(), slotResult);
+                SoulConversionHelpers.consumeConverterDurability(serverLevel, event.getEntity(), slotResult, spell.getSpell());
                 profile.components().set(CONVERTED_TO_SOUL, true);
             });
         }

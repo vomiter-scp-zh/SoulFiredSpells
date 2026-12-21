@@ -1,4 +1,4 @@
-package com.vomiter.soulfiredspells.mixin.compat;
+package com.vomiter.soulfiredspells.mixin.compat.spellbullet;
 
 import com.ironsspellbullet.spell.SpellProjectileFactory;
 import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
@@ -18,7 +18,7 @@ import java.util.Optional;
 public class SpellProjectileFactoryMixin {
     @WrapMethod(method = "tryLaunchProjectile(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/phys/Vec3;Lnet/minecraft/world/phys/Vec3;Lio/redspace/ironsspellbooks/api/spells/AbstractSpell;IIFZ)Z")
     private static boolean sfs$launch(ServerLevel level, LivingEntity shooter, Vec3 origin, Vec3 direction, AbstractSpell spell, int spellLevel, int projectileCount, float spread, boolean congreveOvercharge, Operation<Boolean> original){
-        Optional<SlotResult> converter = SoulConversionHelpers.isFireMagic(spell)
+        Optional<SlotResult> converter = SoulConversionHelpers.canConvertFireMagic(spell)
                 ? SoulConversionHelpers.findSoulFlameConverter(shooter)
                 : Optional.empty();
         boolean launched;
@@ -26,7 +26,7 @@ public class SpellProjectileFactoryMixin {
             launched = original.call(level, shooter, origin, direction, spell, spellLevel, projectileCount, spread, congreveOvercharge);
         }
         if (launched) {
-            converter.ifPresent(slot -> SoulConversionHelpers.consumeConverterDurability(level, shooter, slot));
+            converter.ifPresent(slot -> SoulConversionHelpers.consumeConverterDurability(level, shooter, slot, spell));
         }
         return launched;
     }
