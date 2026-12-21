@@ -4,6 +4,7 @@ import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.vomiter.soulfiredspells.client.texture.SoulFireTextures;
 import com.vomiter.soulfiredspells.common.conversion.SoulConversionHelpers;
+import com.vomiter.soulfiredspells.config.SFSClientConfig;
 import io.redspace.ironsspellbooks.api.registry.SchoolRegistry;
 import io.redspace.ironsspellbooks.api.spells.AbstractSpell;
 import io.redspace.ironsspellbooks.api.spells.SchoolType;
@@ -19,9 +20,13 @@ public abstract class AbstractSpellClientMixin {
 
     @WrapMethod(method = "getSpellIconResource")
     private ResourceLocation sfs$getSpellIconResource(Operation<ResourceLocation> original){
-        boolean isFire = getSchoolType() == SchoolRegistry.FIRE.get();
-        boolean isWearingConverter = SoulConversionHelpers.findSoulFlameConverter(Minecraft.getInstance().player).isPresent();
         var originalResource = original.call();
-        return isFire && isWearingConverter? SoulFireTextures.texture(originalResource): originalResource;
+        if (!SFSClientConfig.RECOLOR_SPELL_ICONS.get() || getSchoolType() != SchoolRegistry.FIRE.get()) {
+            return originalResource;
+        }
+        var player = Minecraft.getInstance().player;
+        return player != null && SoulConversionHelpers.findSoulFlameConverter(player).isPresent()
+                ? SoulFireTextures.texture(originalResource)
+                : originalResource;
     }
 }

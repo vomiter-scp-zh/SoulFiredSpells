@@ -2,9 +2,13 @@ package com.vomiter.soulfiredspells;
 
 import com.mojang.logging.LogUtils;
 import com.vomiter.soulfiredspells.common.conversion.SoulConversionHelpers;
+import com.vomiter.soulfiredspells.config.SFSClientConfig;
+import com.vomiter.soulfiredspells.config.SFSServerConfig;
 import com.vomiter.soulfiredspells.registry.SFSRegistries;
 import net.neoforged.bus.api.IEventBus;
+import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
+import net.neoforged.fml.config.ModConfig;
 import net.neoforged.neoforge.common.NeoForge;
 import org.slf4j.Logger;
 
@@ -13,7 +17,9 @@ public final class SoulFiredSpells {
     public static final String MODID = "soulfiredspells";
     public static final Logger LOGGER = LogUtils.getLogger();
 
-    public SoulFiredSpells(IEventBus modBus) {
+    public SoulFiredSpells(IEventBus modBus, ModContainer container) {
+        container.registerConfig(ModConfig.Type.SERVER, SFSServerConfig.SPEC);
+        container.registerConfig(ModConfig.Type.CLIENT, SFSClientConfig.SPEC);
         SFSRegistries.register(modBus);
         NeoForge.EVENT_BUS.addListener(SoulConversionHelpers::onChangeCurios);
     }

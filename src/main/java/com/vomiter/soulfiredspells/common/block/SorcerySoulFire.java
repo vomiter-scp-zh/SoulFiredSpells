@@ -1,5 +1,7 @@
 package com.vomiter.soulfiredspells.common.block;
 
+import com.vomiter.soulfiredspells.config.SFSServerConfig;
+import com.vomiter.soulfiredspells.registry.SFSBlockTags;
 import it.crystalnest.prometheus.api.FireManager;
 import it.crystalnest.prometheus.api.type.FireTypeChanger;
 import net.minecraft.core.BlockPos;
@@ -28,11 +30,33 @@ public class SorcerySoulFire extends SoulFireBlock {
         BlockState soulFire = Blocks.SOUL_FIRE.defaultBlockState();
         if (soulFire.canSurvive(level, pos)) {
             level.setBlockAndUpdate(pos, soulFire);
-        } else if (random.nextInt(4) == 0) {
+            return;
+        }
+
+        int roll = random.nextInt(4);
+        if (roll == 0) {
             BlockState fire = BaseFireBlock.getState(level, pos);
             if (fire.canSurvive(level, pos)) {
                 level.setBlockAndUpdate(pos, fire);
             } else {
+                level.removeBlock(pos, false);
+            }
+            return;
+        }
+
+        if (!SFSServerConfig.CONVERT_SOUL_BLOCK.get()) {
+            return;
+        }
+
+        if (roll == 1) {
+            BlockPos below = pos.below();
+            BlockState support = level.getBlockState(below);
+            if (support.is(SFSBlockTags.CONVERT_TO_SOUL_SAND)) {
+                level.setBlockAndUpdate(below, Blocks.SOUL_SAND.defaultBlockState());
+            } else if (support.is(SFSBlockTags.CONVERT_TO_SOUL_SOIL)) {
+                level.setBlockAndUpdate(below, Blocks.SOUL_SOIL.defaultBlockState());
+            }
+            if (random.nextInt(4) == 0) {
                 level.removeBlock(pos, false);
             }
         }

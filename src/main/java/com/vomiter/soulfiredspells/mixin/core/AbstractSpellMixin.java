@@ -4,6 +4,7 @@ import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.vomiter.soulfiredspells.common.conversion.SoulConversionHelpers;
 import com.vomiter.soulfiredspells.common.conversion.SFSFlag;
+import com.vomiter.soulfiredspells.config.SFSServerConfig;
 import io.redspace.ironsspellbooks.api.registry.SchoolRegistry;
 import io.redspace.ironsspellbooks.api.spells.AbstractSpell;
 import io.redspace.ironsspellbooks.api.spells.CastSource;
@@ -28,7 +29,7 @@ public class AbstractSpellMixin {
 
     @Inject(method = "castSpell", at = @At(value = "INVOKE", target = "Lio/redspace/ironsspellbooks/api/spells/AbstractSpell;onCast(Lnet/minecraft/world/level/Level;ILnet/minecraft/world/entity/LivingEntity;Lio/redspace/ironsspellbooks/api/spells/CastSource;Lio/redspace/ironsspellbooks/api/magic/MagicData;)V", shift = At.Shift.AFTER))
     private void sfs$consumeConverterDurability(Level world, int spellLevel, ServerPlayer serverPlayer, CastSource castSource, boolean triggerCooldown, CallbackInfo ci){
-        if (SFSFlag.shouldConvert()){
+        if (SFSFlag.shouldConvert() && SFSServerConfig.CONSUME_CONVERTER_DURABILITY.get()) {
             SoulConversionHelpers.findSoulFlameConverter(serverPlayer).ifPresent(
                     slotResult -> slotResult.stack().hurtAndBreak(1, serverPlayer.serverLevel(), serverPlayer, (item)->{})
             );
