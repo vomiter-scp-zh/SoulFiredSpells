@@ -22,5 +22,6 @@ public final class SoulFiredSpells {
         container.registerConfig(ModConfig.Type.CLIENT, SFSClientConfig.SPEC);
         SFSRegistries.register(modBus);
         NeoForge.EVENT_BUS.addListener(SoulConversionHelpers::onChangeCurios);
+        NeoForge.EVENT_BUS.addListener(SoulConversionHelpers::onEntityLeaveLevel);
     }
 }

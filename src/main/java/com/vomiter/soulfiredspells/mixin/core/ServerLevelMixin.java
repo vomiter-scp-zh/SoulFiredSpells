@@ -11,6 +11,11 @@ import org.spongepowered.asm.mixin.Mixin;
 public class ServerLevelMixin {
     @WrapMethod(method = "addFreshEntity")
     private boolean sfs$addFreshEntity(Entity entity, Operation<Boolean> original){
-        return original.call(SoulConversionHelpers.convertOrRemain(entity));
+        Entity converted = SoulConversionHelpers.convertOrRemain(entity);
+        boolean added = original.call(converted);
+        if (added && converted != entity && !converted.isRemoved()) {
+            SoulConversionHelpers.recordEntityConversion((ServerLevel) (Object) this, entity, converted);
+        }
+        return added;
     }
 }

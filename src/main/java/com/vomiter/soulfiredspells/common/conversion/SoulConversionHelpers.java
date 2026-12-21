@@ -1,27 +1,34 @@
 package com.vomiter.soulfiredspells.common.conversion;
 
 import com.vomiter.soulfiredspells.SoulFiredSpells;
+import com.vomiter.soulfiredspells.common.entity.IEntityInheritor;
+import com.vomiter.soulfiredspells.config.SFSServerConfig;
 import com.vomiter.soulfiredspells.registry.SFSEntities;
 import com.vomiter.soulfiredspells.registry.SFSParticles;
+import com.vomiter.soulfiredspells.registry.SFSRegistries;
 import io.redspace.ironsspellbooks.api.magic.MagicData;
 import io.redspace.ironsspellbooks.api.registry.SchoolRegistry;
+import io.redspace.ironsspellbooks.api.spells.AbstractSpell;
 import io.redspace.ironsspellbooks.api.util.Utils;
 import io.redspace.ironsspellbooks.player.SpinAttackType;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.neoforged.bus.api.SubscribeEvent;
+import net.minecraft.world.entity.player.Player;
+import net.neoforged.neoforge.event.entity.EntityLeaveLevelEvent;
 import top.theillusivec4.curios.api.CuriosApi;
 import top.theillusivec4.curios.api.SlotResult;
 import top.theillusivec4.curios.api.event.CurioChangeEvent;
 
 import java.util.Optional;
+import java.util.UUID;
 import java.util.function.Predicate;
 
 public final class SoulConversionHelpers {
@@ -41,7 +48,19 @@ public final class SoulConversionHelpers {
     }
 
     private static boolean isCastingFire(MagicData data) {
-        return data.isCasting() && data.getCastingSpell().getSpell().getSchoolType() == SchoolRegistry.FIRE.get();
+        return data.isCasting() && isFireMagic(data.getCastingSpell().getSpell());
+    }
+
+    public static boolean isFireMagic(AbstractSpell spell) {
+        return spell.getSchoolType() == SchoolRegistry.FIRE.get();
+    }
+
+    public static void consumeConverterDurability(ServerLevel level, LivingEntity caster, SlotResult converter) {
+        if (!SFSServerConfig.CONSUME_CONVERTER_DURABILITY.get()
+                || (caster instanceof Player player && player.hasInfiniteMaterials())) {
+            return;
+        }
+        converter.stack().hurtAndBreak(1, level, caster, item -> {});
     }
 
     /** Finds the first equipped converter, in Curios' native search order. */
@@ -57,6 +76,25 @@ public final class SoulConversionHelpers {
 
     public static Entity convertOrRemain(Entity originalEntity){
         return SFSFlag.shouldConvert()? SFSEntities.convert(originalEntity): originalEntity;
+    }
+
+    /** Records a replacement only after it was admitted to this server level. */
+    public static void recordEntityConversion(ServerLevel level, Entity original, Entity converted) {
+        level.getData(SFSRegistries.CONVERTED_ENTITIES).put(original.getUUID(), converted);
+    }
+
+    /** Looks up a live replacement in the same level using the original UUID. */
+    public static Optional<Entity> findConvertedEntity(ServerLevel level, UUID originalId) {
+        return level.getExistingData(SFSRegistries.CONVERTED_ENTITIES)
+                .map(entities -> entities.get(originalId))
+                .filter(entity -> !entity.isRemoved());
+    }
+
+    public static void onEntityLeaveLevel(EntityLeaveLevelEvent event) {
+        if (event.getLevel() instanceof ServerLevel level && event.getEntity() instanceof IEntityInheritor) {
+            level.getExistingData(SFSRegistries.CONVERTED_ENTITIES)
+                    .ifPresent(entities -> entities.values().removeIf(entity -> entity == event.getEntity()));
+        }
     }
 
     public static ParticleOptions convertOrRemain(ParticleOptions options){

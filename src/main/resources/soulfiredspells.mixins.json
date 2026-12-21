@@ -4,6 +4,10 @@
   "package": "com.vomiter.soulfiredspells.mixin",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
+    "compat.ActiveSpellEntityManagerMixin",
+    "compat.GunPlayEventMixin",
+    "compat.InstantBeanHandlerMixin",
+    "compat.SpellProjectileFactoryMixin",
     "core.AbstractSpellMixin",
     "core.DamageSourcesMixin",
     "core.EntityMixin",
@@ -25,8 +29,10 @@
     "spell.wall_of_fire.WallOfFireSpellMixin"
   ],
   "client": [
+    "client.AbstractSpellClientMixin",
     "client.ClientLevelMixin",
     "client.SpriteResourceLoaderMixin",
+    "client.particle.ClientEventMixin",
     "client.particle.ParticleEngineMixin",
     "client.particle.ParticleMixin",
     "client.particle.RaiseHellSpellMixin",
@@ -34,9 +40,7 @@
     "client.renderer.SoulMagmaBallRendererMixin",
     "spell.burning_dash.BurningDashSpellClientMixin",
     "spell.burning_dash.SpinAttackEffectMixin",
-    "spell.burning_dash.SpinAttackModelMixin",
-    "client.AbstractSpellClientMixin",
-    "client.particle.ClientEventMixin"
+    "spell.burning_dash.SpinAttackModelMixin"
   ],
   "injectors": {
     "defaultRequire": 1
