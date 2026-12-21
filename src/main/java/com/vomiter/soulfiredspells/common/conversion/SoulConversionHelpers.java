@@ -1,8 +1,5 @@
 package com.vomiter.soulfiredspells.common.conversion;
 
-import java.util.Optional;
-import java.util.function.Predicate;
-
 import com.vomiter.soulfiredspells.SoulFiredSpells;
 import com.vomiter.soulfiredspells.registry.SFSEntities;
 import com.vomiter.soulfiredspells.registry.SFSParticles;
@@ -12,15 +9,20 @@ import io.redspace.ironsspellbooks.api.util.Utils;
 import io.redspace.ironsspellbooks.player.SpinAttackType;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.neoforged.bus.api.SubscribeEvent;
 import top.theillusivec4.curios.api.CuriosApi;
 import top.theillusivec4.curios.api.SlotResult;
+import top.theillusivec4.curios.api.event.CurioChangeEvent;
+
+import java.util.Optional;
+import java.util.function.Predicate;
 
 public final class SoulConversionHelpers {
     public static final TagKey<Item> SOUL_FLAME_CONVERTER = TagKey.create(
@@ -59,5 +61,11 @@ public final class SoulConversionHelpers {
 
     public static ParticleOptions convertOrRemain(ParticleOptions options){
         return SFSFlag.shouldConvert()? SFSParticles.convert(options): options;
+    }
+
+    public static void onChangeCurios(CurioChangeEvent event){
+        boolean changedConverter = event.getFrom().is(SOUL_FLAME_CONVERTER) || event.getTo().is(SOUL_FLAME_CONVERTER);
+
+        if (changedConverter && findSoulFlameConverter(event.getEntity()).isEmpty() && event.getEntity() instanceof ServerPlayer player) interuptFireMagic(player);
     }
 }
