@@ -26,7 +26,7 @@ public final class SoulConversionHelpers {
     public static final TagKey<Item> SOUL_FLAME_CONVERTER = TagKey.create(
             Registries.ITEM, ResourceLocation.fromNamespaceAndPath(SoulFiredSpells.MODID, "soul_flame_converter")
     );
-    public static SpinAttackType INSTANCE = new SpinAttackType(
+    public static SpinAttackType SOUL_FIRE_SPIN_ATTACK = new SpinAttackType(
             ResourceLocation.fromNamespaceAndPath(SoulFiredSpells.MODID, "textures/soul_fire/" + SpinAttackType.FIRE.textureId().getNamespace() + "/"
                     + SpinAttackType.FIRE.textureId().getPath().substring("textures/".length())), SpinAttackType.FIRE.fullbright());
 

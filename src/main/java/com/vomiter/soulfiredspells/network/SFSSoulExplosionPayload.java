@@ -26,7 +26,6 @@ public record SFSSoulExplosionPayload(Vec3 position, float radius) implements Cu
     static final class ClientHandler {
         static void run(SFSSoulExplosionPayload payload) {
             try(var ignore = SFSFlag.enter(true)) {
-                SoulFiredSpells.LOGGER.info("received explosion packet");
                 ClientSpellCastHelper.handleClientboundFieryExplosion(payload.position, payload.radius);
             }
         }

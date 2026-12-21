@@ -4,8 +4,6 @@
   "package": "com.vomiter.soulfiredspells.mixin",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
-    "client.SpinAttackModelMixin",
-    "client.particle.ClientEventMixin",
     "core.AbstractSpellMixin",
     "core.DamageSourcesMixin",
     "core.EntityMixin",
@@ -17,22 +15,28 @@
     "explosion.PacketDistributorMixin",
     "spell.BlazeStormSpellMixin",
     "spell.HeatSurgeSpellMixin",
-    "spell.wall_of_fire.WallOfFireSpellMixin",
     "spell.RaiseHellAOEMixin",
     "spell.burning_dash.BurningDashEffectMixin",
     "spell.burning_dash.BurningDashSpellMixin",
     "spell.fire_breath.FireBreathProjectileAccessor",
     "spell.fire_breath.FireBreathProjectileMixin",
     "spell.fire_breath.FireBreathSpellMixin",
-    "spell.wall_of_fire.WallOfFireEntityAccessor"
+    "spell.wall_of_fire.WallOfFireEntityAccessor",
+    "spell.wall_of_fire.WallOfFireSpellMixin"
   ],
   "client": [
     "client.ClientLevelMixin",
     "client.SpriteResourceLoaderMixin",
     "client.particle.ParticleEngineMixin",
     "client.particle.ParticleMixin",
+    "client.particle.RaiseHellSpellMixin",
     "client.renderer.FireArrowRendererMixin",
-    "client.renderer.SoulMagmaBallRendererMixin"
+    "client.renderer.SoulMagmaBallRendererMixin",
+    "spell.burning_dash.BurningDashSpellClientMixin",
+    "spell.burning_dash.SpinAttackEffectMixin",
+    "spell.burning_dash.SpinAttackModelMixin",
+    "client.AbstractSpellClientMixin",
+    "client.particle.ClientEventMixin"
   ],
   "injectors": {
     "defaultRequire": 1

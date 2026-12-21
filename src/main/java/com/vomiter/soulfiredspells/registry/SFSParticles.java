@@ -3,6 +3,7 @@ package com.vomiter.soulfiredspells.registry;
 import com.mojang.serialization.MapCodec;
 import com.vomiter.soulfiredspells.SoulFiredSpells;
 import com.vomiter.soulfiredspells.client.texture.SoulFirePalette;
+import io.redspace.ironsspellbooks.api.registry.SchoolRegistry;
 import io.redspace.ironsspellbooks.particle.BlastwaveParticleOptions;
 import io.redspace.ironsspellbooks.particle.FlameStrikeParticleOptions;
 import io.redspace.ironsspellbooks.particle.SparkParticleOptions;

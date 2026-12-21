@@ -1,4 +1,4 @@
-package com.vomiter.soulfiredspells.mixin.client;
+package com.vomiter.soulfiredspells.mixin.spell.burning_dash;
 
 import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;

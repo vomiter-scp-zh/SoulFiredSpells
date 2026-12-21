@@ -19,6 +19,10 @@ import org.spongepowered.asm.mixin.injection.At;
 public class HeatSurgeSpellMixin {
     @WrapOperation(method = "onCast", at = @At(value = "INVOKE", target = "Lnet/neoforged/neoforge/network/PacketDistributor;sendToPlayersTrackingEntityAndSelf(Lnet/minecraft/world/entity/Entity;Lnet/minecraft/network/protocol/common/custom/CustomPacketPayload;[Lnet/minecraft/network/protocol/common/custom/CustomPacketPayload;)V"))
     private void sfs$sendPacket(Entity entity, CustomPacketPayload payload, CustomPacketPayload[] payloads, Operation<Void> original, @Local(name = "radius") float radius){
+        if (!SFSFlag.shouldConvert()) {
+            original.call(entity, payload, payloads);
+            return;
+        }
         original.call(entity, new ShockwaveParticlesPacket(new Vec3(entity.getX(), entity.getY() + (double)0.165F, entity.getZ()), radius, SFSParticles.FIRE_EMITTER.get()), payloads);
     }
 

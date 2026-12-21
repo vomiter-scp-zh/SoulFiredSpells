@@ -15,7 +15,7 @@ public class ClientEventMixin {
         if (original.call(instance, o)) return true;
         if (o instanceof SpinAttackType anotherType
                 && anotherType.textureId().equals(SpinAttackType.FIRE.textureId())
-                && instance.textureId().equals(SoulConversionHelpers.INSTANCE.textureId())
+                && instance.textureId().equals(SoulConversionHelpers.SOUL_FIRE_SPIN_ATTACK.textureId())
         ){
             return true;
         }

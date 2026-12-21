@@ -25,7 +25,6 @@ public class SoulWallOfFireEntity extends WallOfFireEntity implements IEntityInh
             anchorPoints = new ArrayList<>(data.sfs$getAnchorPoints());
             damage = data.sfs$getDamage();
             lifetime = data.sfs$getLifetime();
-            // Parts must belong to this wall, rather than the replaced entity.
             createShield();
         }
     }
