@@ -1,6 +1,7 @@
 package com.vomiter.soulfiredspells.registry;
 
 import com.vomiter.soulfiredspells.SoulFiredSpells;
+import com.vomiter.soulfiredspells.common.item.EmptySoulFlameAmberItem;
 import net.minecraft.world.item.Item;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredItem;
@@ -11,7 +12,7 @@ public final class SFSItems {
     private static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(SoulFiredSpells.MODID);
 
     public static final DeferredItem<Item> EMPTY_SOUL_FLAME_AMBER =
-            ITEMS.registerSimpleItem("empty_soul_flame_amber");
+            ITEMS.registerItem("empty_soul_flame_amber", EmptySoulFlameAmberItem::new);
     public static final DeferredItem<Item> SOUL_FLAME_AMBER =
             ITEMS.registerSimpleItem("soul_flame_amber");
     public static final DeferredItem<Item> SOUL_FLAME_NECKLACE =

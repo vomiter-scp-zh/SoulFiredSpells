@@ -17,14 +17,14 @@ final class SFSLanguage extends LanguageProvider {
     @Override
     protected void addTranslations() {
         if (locale.equals("zh_tw")) {
-            add("itemGroup.soulfiredspells", "靈魂烈焰法術");
-            addItem(SFSItems.EMPTY_SOUL_FLAME_AMBER, "空靈魂烈焰琥珀");
-            addItem(SFSItems.SOUL_FLAME_AMBER, "靈魂烈焰琥珀");
-            addItem(SFSItems.SOUL_FLAME_NECKLACE, "靈魂烈焰項鍊");
-            addItem(SFSItems.SOUL_FLAME_RING, "靈魂烈焰戒指");
+            add("itemGroup.soulfiredspells", "靈火咒術");
+            addItem(SFSItems.EMPTY_SOUL_FLAME_AMBER, "空殼靈火珀");
+            addItem(SFSItems.SOUL_FLAME_AMBER, "靈火珀");
+            addItem(SFSItems.SOUL_FLAME_NECKLACE, "靈火項鍊");
+            addItem(SFSItems.SOUL_FLAME_RING, "靈火戒指");
             addBlock(SFSBlocks.SORCERY_SOUL_FIRE, "術法靈魂火");
-            add("jei.soulfiredspells.soul_flame_extraction.remainder", "返還原物品，只移除靈魂火附魔。");
-            add("jei.soulfiredspells.soul_flame_extraction.book", "若附魔書不再有附魔，則返還普通書。");
+            add("tooltip.soulfiredspells.empty_soul_flame_amber.use", "與帶有「%1$s」或「%2$s」附魔的書或工具合成可以製作%3$s。");
+            add("tooltip.soulfiredspells.empty_soul_flame_amber.remainder", "附魔物品不會消耗，只有靈火附魔被移除，");
         } else {
             add("itemGroup.soulfiredspells", "Soul Fire'd Spells");
             addItem(SFSItems.EMPTY_SOUL_FLAME_AMBER, "Empty Soul Flame Amber");
@@ -32,8 +32,8 @@ final class SFSLanguage extends LanguageProvider {
             addItem(SFSItems.SOUL_FLAME_NECKLACE, "Soul Flame Necklace");
             addItem(SFSItems.SOUL_FLAME_RING, "Soul Flame Ring");
             addBlock(SFSBlocks.SORCERY_SOUL_FIRE, "Sorcery Soul Fire");
-            add("jei.soulfiredspells.soul_flame_extraction.remainder", "Returns the original item with only soul fire enchantment removed.");
-            add("jei.soulfiredspells.soul_flame_extraction.book", "An enchanted book with no enchantments remaining becomes a regular book.");
+            add("tooltip.soulfiredspells.empty_soul_flame_amber.use", "Craft with an item enchanted with %1$s or %2$s to make %3$s.");
+            add("tooltip.soulfiredspells.empty_soul_flame_amber.remainder", "The enchantment provider is not consumed. Only soul-fire-related enchantment is removed.");
         }
     }
 }

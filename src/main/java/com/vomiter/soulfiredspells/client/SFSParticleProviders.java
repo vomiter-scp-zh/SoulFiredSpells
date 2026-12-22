@@ -8,7 +8,7 @@ import net.neoforged.neoforge.client.event.RegisterParticleProvidersEvent;
 
 public class SFSParticleProviders {
     public static void providers(RegisterParticleProvidersEvent event) {
-        event.registerSpriteSet(SFSParticles.FIRE.get(), DragonFireParticle.Provider::new);
+        event.registerSpriteSet(SFSParticles.DRAGON_FIRE.get(), DragonFireParticle.Provider::new);
         event.registerSpriteSet(SFSParticles.FIRE_EMITTER.get(), FireParticle.Provider::new);
         event.registerSpriteSet(SFSParticles.EMBERS.get(), EmberParticle.Provider::new);
         event.registerSpriteSet(SFSParticles.FIERY_SMOKE.get(), FierySmokeParticle.Provider::new);

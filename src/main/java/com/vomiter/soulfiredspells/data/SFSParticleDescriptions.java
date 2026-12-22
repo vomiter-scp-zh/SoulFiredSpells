@@ -23,7 +23,7 @@ final class SFSParticleDescriptions implements DataProvider {
     @Override
     public CompletableFuture<?> run(CachedOutput output) {
         return CompletableFuture.allOf(
-                save(output, SFSParticles.FIRE.getId(), frames("dragon_fire_", 1, 8)),
+                save(output, SFSParticles.DRAGON_FIRE.getId(), frames("dragon_fire_", 1, 8)),
                 save(output, SFSParticles.FIRE_EMITTER.getId(), frames("dragon_fire_", 1, 3)),
                 save(output, SFSParticles.EMBERS.getId(), frames("dragon_fire_", 4, 8)),
                 save(output, SFSParticles.FIERY_SMOKE.getId(), frames("fiery_smoke_", 0, 9)),

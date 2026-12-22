@@ -13,7 +13,6 @@ import mezz.jei.api.recipe.category.extensions.vanilla.crafting.ICraftingCategor
 import mezz.jei.api.registration.IVanillaCategoryExtensionRegistration;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -51,7 +50,9 @@ public final class SFSJeiPlugin implements IModPlugin {
                 enchantments.getHolder(key).ifPresent(enchantment -> {
                     List<ItemStack> items = new ArrayList<>();
                     items.add(new ItemStack(Items.ENCHANTED_BOOK));
-                    enchantment.value().definition().supportedItems().forEach(item -> items.add(new ItemStack(item)));
+                    enchantment.value().definition().supportedItems()
+                            .stream().filter(itemHolder -> itemHolder.getKey().location().getNamespace().equals("minecraft"))
+                            .forEach(item -> items.add(new ItemStack(item)));
                     for (var item : items) {
                         for (int rank = enchantment.value().getMinLevel(); rank <= enchantment.value().getMaxLevel(); rank++) {
                             var stack = item.copy();
@@ -71,11 +72,7 @@ public final class SFSJeiPlugin implements IModPlugin {
                     .forEach(sources::add);
 
             grid.createAndSetInputs(builder, List.of(List.of(amber), sources), 0, 0);
-            grid.createAndSetOutputs(builder, List.of(recipe.getResultItem(registries)))
-                    .addRichTooltipCallback((slot, tooltip) -> {
-                        tooltip.add(Component.translatable("jei.soulfiredspells.soul_flame_extraction.remainder"));
-                        tooltip.add(Component.translatable("jei.soulfiredspells.soul_flame_extraction.book"));
-                    });
+            grid.createAndSetOutputs(builder, List.of(recipe.getResultItem(registries)));
         }
     }
 }

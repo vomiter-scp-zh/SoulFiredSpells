@@ -5,6 +5,6 @@
   "item.soulfiredspells.soul_flame_necklace": "Soul Flame Necklace",
   "item.soulfiredspells.soul_flame_ring": "Soul Flame Ring",
   "itemGroup.soulfiredspells": "Soul Fire'd Spells",
-  "jei.soulfiredspells.soul_flame_extraction.book": "An enchanted book with no enchantments remaining becomes a regular book.",
-  "jei.soulfiredspells.soul_flame_extraction.remainder": "Returns the original item with only soul fire enchantment removed."
+  "tooltip.soulfiredspells.empty_soul_flame_amber.remainder": "The enchantment provider is not consumed. Only soul-fire-related enchantment is removed.",
+  "tooltip.soulfiredspells.empty_soul_flame_amber.use": "Craft with an item enchanted with %1$s or %2$s to make %3$s."
 }

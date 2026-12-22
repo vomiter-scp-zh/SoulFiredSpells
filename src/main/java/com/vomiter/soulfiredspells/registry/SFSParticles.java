@@ -24,7 +24,7 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 public final class SFSParticles {
     private static final DeferredRegister<ParticleType<?>> TYPES =
             DeferredRegister.create(Registries.PARTICLE_TYPE, SoulFiredSpells.MODID);
-    public static final DeferredHolder<ParticleType<?>, SimpleParticleType> FIRE = simple("soul_cast_fire");
+    public static final DeferredHolder<ParticleType<?>, SimpleParticleType> DRAGON_FIRE = simple("soul_cast_dragon_fire");
     public static final DeferredHolder<ParticleType<?>, SimpleParticleType> FIRE_EMITTER = simple("soul_cast_fire_emitter");
     public static final DeferredHolder<ParticleType<?>, SimpleParticleType> EMBERS = simple("soul_cast_embers");
     public static final DeferredHolder<ParticleType<?>, SimpleParticleType> FIERY_SMOKE = simple("soul_cast_fiery_smoke");
@@ -55,7 +55,7 @@ public final class SFSParticles {
     }
 
     public static ParticleType<?> convertSimpleType(ParticleType<?> type) {
-        if (type == ParticleRegistry.DRAGON_FIRE_PARTICLE.get()) return FIRE.get();
+        if (type == ParticleRegistry.DRAGON_FIRE_PARTICLE.get()) return DRAGON_FIRE.get();
         if (type == ParticleRegistry.FIRE_PARTICLE.get()) return FIRE_EMITTER.get();
         if (type == ParticleRegistry.EMBER_PARTICLE.get()) return EMBERS.get();
         if (type == ParticleRegistry.FIERY_SMOKE_PARTICLE.get()) return FIERY_SMOKE.get();
