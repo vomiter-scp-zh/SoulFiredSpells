@@ -9,6 +9,7 @@ import com.vomiter.soulfiredspells.registry.SFSRegistries;
 import io.redspace.ironsspellbooks.api.magic.MagicData;
 import io.redspace.ironsspellbooks.api.spells.AbstractSpell;
 import io.redspace.ironsspellbooks.api.util.Utils;
+import io.redspace.ironsspellbooks.config.ServerConfigs;
 import io.redspace.ironsspellbooks.player.SpinAttackType;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.registries.Registries;
@@ -54,7 +55,13 @@ public final class SoulConversionHelpers {
             "gametechbcs_spellbooks:meteor_storm"
     );
     private static final Set<String> CONVERTABLE_FIRE_MAGIC_WITHOUT_DURABILITY_COST = Set.of(
+            "apprenticecodex:thermal_slice",
             "gametechbcs_spellbooks:flames_reborn"
+    );
+    private static final Set<String> GRIEFING_DEPENDENT_DURABILITY_COST = Set.of(
+            "irons_spellbooks:fireball",
+            "irons_spellbooks:fire_arrow",
+            "gametechbcs_spellbooks:meteor_storm"
     );
 
     public static final TagKey<Item> SOUL_FLAME_CONVERTER = TagKey.create(
@@ -87,7 +94,8 @@ public final class SoulConversionHelpers {
 
     private static boolean convertsWithoutDurabilityCost(String spellId) {
         return CONVERTABLE_FIRE_MAGIC_WITHOUT_DURABILITY_COST.contains(spellId)
-                || SFSServerConfig.CONVERTABLE_FIRE_MAGIC_WITHOUT_DURABILITY_COST_WHITELIST.get().contains(spellId);
+                || SFSServerConfig.CONVERTABLE_FIRE_MAGIC_WITHOUT_DURABILITY_COST_WHITELIST.get().contains(spellId)
+                || (GRIEFING_DEPENDENT_DURABILITY_COST.contains(spellId) && !ServerConfigs.SPELL_GREIFING.get());
     }
 
     public static void consumeConverterDurability(ServerLevel level, LivingEntity caster, SlotResult converter, AbstractSpell spell) {
@@ -96,7 +104,8 @@ public final class SoulConversionHelpers {
                 || (caster instanceof Player player && player.hasInfiniteMaterials())) {
             return;
         }
-        converter.stack().hurtAndBreak(1, level, caster, item -> {});
+        converter.stack().hurtAndBreak(1, level, caster,
+                item -> CuriosApi.broadcastCurioBreakEvent(converter.slotContext()));
     }
 
     /** Finds the first equipped converter, in Curios' native search order. */

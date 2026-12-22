@@ -1,5 +1,6 @@
 package com.vomiter.soulfiredspells.mixin.compat.gtbc;
 
+import com.gametechbc.gametechbcsspellbooks.init.GSSpells;
 import com.gametechbc.gametechbcsspellbooks.spells.fire.FlamesRebornSpell;
 import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
@@ -14,7 +15,9 @@ import org.spongepowered.asm.mixin.Mixin;
 public class FlamesRebornSpellMixin {
     @WrapMethod(method = "onServerCastTick")
     private void sfs$cast(Level level, int spellLevel, LivingEntity entity, MagicData playerMagicData, Operation<Void> original){
-        try(var ignore = SFSFlag.enter(SoulConversionHelpers.findSoulFlameConverter(entity).isPresent())){
+        boolean convert = SoulConversionHelpers.canConvertFireMagic(GSSpells.FLAMES_REBORN_SPELL.get())
+                && SoulConversionHelpers.findSoulFlameConverter(entity).isPresent();
+        try (var ignored = SFSFlag.enter(convert)) {
             original.call(level, spellLevel, entity, playerMagicData);
         }
     }

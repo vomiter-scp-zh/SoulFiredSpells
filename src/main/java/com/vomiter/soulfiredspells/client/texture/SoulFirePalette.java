@@ -21,7 +21,7 @@ public final class SoulFirePalette {
                 + 0.9557 * blue - 36.7683);
         int outGreen = channel(1.2915 * red + 0.3849 * green
                 - 0.1997 * blue - 123.6629);
-        outGreen -= Math.round(0.15f * Math.max(0, outGreen - outRed));
+        outGreen -= Math.round(0.3f * Math.max(0, outGreen - outRed));
         //original algorithm makes particles too greenish
         int outBlue = channel(0.3186 * red + 0.8436 * green
                 - 0.2821 * blue + 26.9677);
