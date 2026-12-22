@@ -1,13 +1,11 @@
 package com.vomiter.soulfiredspells.mixin.client;
 
-import com.mojang.logging.LogUtils;
 import com.vomiter.soulfiredspells.client.texture.SoulFireTextures;
 import net.minecraft.client.renderer.texture.SpriteContents;
 import net.minecraft.client.renderer.texture.atlas.SpriteResourceLoader;
 import net.minecraft.client.renderer.texture.atlas.SpriteSourceList;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.packs.resources.ResourceManager;
-import org.slf4j.Logger;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
@@ -20,9 +18,6 @@ import java.util.function.Function;
 
 @Mixin(SpriteSourceList.class)
 public abstract class SpriteResourceLoaderMixin implements SoulFireTextures.ISprites {
-    @Unique
-    private static final Logger SOULFIREDSPELLS_LOGGER = LogUtils.getLogger();
-
     @Unique
     private static final ResourceLocation SOULFIREDSPELLS_BLOCK_ATLAS_INFO =
             ResourceLocation.fromNamespaceAndPath("minecraft", "blocks");
@@ -50,18 +45,22 @@ public abstract class SpriteResourceLoaderMixin implements SoulFireTextures.ISpr
     }
 
     @Inject(method = "list", at = @At("RETURN"), cancellable = true)
-    private void sfs$addTravelerBackpackCloths(
+    private void sfs$addRecoloredSprites(
             ResourceManager resourceManager,
             CallbackInfoReturnable<List<Function<SpriteResourceLoader, SpriteContents>>> cir
     ) {
-        SpriteSourceList self = (SpriteSourceList) (Object) this;
-        if (!SOULFIREDSPELLS_SELF_ATLAS_INFO.equals(SOULFIREDSPELLS_PARTICLE_ATLAS_INFO)) {
+        List<String> spriteIds;
+        if (SOULFIREDSPELLS_PARTICLE_ATLAS_INFO.equals(SOULFIREDSPELLS_SELF_ATLAS_INFO)) {
+            spriteIds = SoulFireTextures.PARTICLE_SPRITES;
+        } else if (SOULFIREDSPELLS_BLOCK_ATLAS_INFO.equals(SOULFIREDSPELLS_SELF_ATLAS_INFO)) {
+            spriteIds = SoulFireTextures.BLOCK_ITEM_SPRITES;
+        } else {
             return;
         }
 
         List<Function<SpriteResourceLoader, SpriteContents>> sprites =
                 new ArrayList<>(cir.getReturnValue());
-        sprites.addAll(SoulFireTextures.spritesRecolor(resourceManager));
+        sprites.addAll(SoulFireTextures.spritesRecolor(resourceManager, spriteIds));
         cir.setReturnValue(sprites);
     }
 }

@@ -83,8 +83,8 @@ public final class SoulFireTextures {
     }
 
     public static List<Function<SpriteResourceLoader, SpriteContents>> spritesRecolor(
-            ResourceManager resourceManager){
-        return flameParticleSpriteIdList.stream().map(ResourceLocation::parse).map(
+            ResourceManager resourceManager, List<String> spriteIds) {
+        return spriteIds.stream().map(ResourceLocation::parse).map(
                 id -> (Function<SpriteResourceLoader, SpriteContents>)
                         spriteLoader -> spriteRecolor(resourceManager, spriteLoader, id))
                 .toList();
@@ -109,7 +109,11 @@ public final class SoulFireTextures {
                 })).orElse(null);
     }
 
-    private static final List<String> flameParticleSpriteIdList = List.of(
+    public static final List<String> BLOCK_ITEM_SPRITES = List.of(
+            "irons_spellbooks:item/scroll_fire"
+    );
+
+    public static final List<String> PARTICLE_SPRITES = List.of(
             "irons_spellbooks:particle/dragon_fire_1",
             "irons_spellbooks:particle/dragon_fire_2",
             "irons_spellbooks:particle/dragon_fire_3",

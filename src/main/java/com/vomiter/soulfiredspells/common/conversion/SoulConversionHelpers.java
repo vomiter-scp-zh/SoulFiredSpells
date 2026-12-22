@@ -50,7 +50,6 @@ public final class SoulConversionHelpers {
             "apprenticecodex:catch_flame",
             "apprenticecodex:combustion_jet",
             "apprenticecodex:thermal_process",
-            "apprenticecodex:magic_spear",
             "apprenticecodex:thermal_slice",
             "gametechbcs_spellbooks:meteor_storm"
     );

@@ -43,6 +43,7 @@
   "client": [
     "client.AbstractSpellClientMixin",
     "client.ClientLevelMixin",
+    "client.ScrollItemRendererMixin",
     "client.SpriteResourceLoaderMixin",
     "client.particle.ClientEventMixin",
     "client.particle.ParticleEngineMixin",

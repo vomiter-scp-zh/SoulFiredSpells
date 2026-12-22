@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "soulfiredspells:soul_fire/irons_spellbooks/item/scroll_fire"
+  }
+}
