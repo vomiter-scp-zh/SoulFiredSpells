@@ -27,10 +27,37 @@ import top.theillusivec4.curios.api.SlotResult;
 import top.theillusivec4.curios.api.event.CurioChangeEvent;
 
 import java.util.Optional;
+import java.util.Set;
 import java.util.UUID;
 import java.util.function.Predicate;
 
 public final class SoulConversionHelpers {
+    private static final Set<String> CONVERTABLE_FIRE_MAGIC = Set.of(
+            "irons_spellbooks:blaze_storm",
+            "irons_spellbooks:burning_dash",
+            "irons_spellbooks:fire_arrow",
+            "irons_spellbooks:fire_breath",
+            "irons_spellbooks:fireball",
+            "irons_spellbooks:firebolt",
+            "irons_spellbooks:flaming_barrage",
+            "irons_spellbooks:flaming_strike",
+            "irons_spellbooks:heat_surge",
+            "irons_spellbooks:magma_bomb",
+            "irons_spellbooks:raise_hell",
+            "irons_spellbooks:scorch",
+            "irons_spellbooks:wall_of_fire",
+            "gametechbcs_spellbooks:flames_reborn",
+            "apprenticecodex:catch_flame",
+            "apprenticecodex:combustion_jet",
+            "apprenticecodex:thermal_process",
+            "apprenticecodex:magic_spear",
+            "apprenticecodex:thermal_slice",
+            "gametechbcs_spellbooks:meteor_storm"
+    );
+    private static final Set<String> CONVERTABLE_FIRE_MAGIC_WITHOUT_DURABILITY_COST = Set.of(
+            "gametechbcs_spellbooks:flames_reborn"
+    );
+
     public static final TagKey<Item> SOUL_FLAME_CONVERTER = TagKey.create(
             Registries.ITEM, ResourceLocation.fromNamespaceAndPath(SoulFiredSpells.MODID, "soul_flame_converter")
     );
@@ -55,11 +82,13 @@ public final class SoulConversionHelpers {
             return false;
         }
         String id = spell.getSpellResource().toString();
-        return convertsWithoutDurabilityCost(id) || SFSServerConfig.CONVERTABLE_FIRE_MAGIC.get().contains(id);
+        return CONVERTABLE_FIRE_MAGIC.contains(id)
+                && !SFSServerConfig.CONVERTABLE_FIRE_MAGIC_BLACKLIST.get().contains(id);
     }
 
     private static boolean convertsWithoutDurabilityCost(String spellId) {
-        return SFSServerConfig.CONVERTABLE_FIRE_MAGIC_WITHOUT_DURABILITY_COST.get().contains(spellId);
+        return CONVERTABLE_FIRE_MAGIC_WITHOUT_DURABILITY_COST.contains(spellId)
+                || SFSServerConfig.CONVERTABLE_FIRE_MAGIC_WITHOUT_DURABILITY_COST_WHITELIST.get().contains(spellId);
     }
 
     public static void consumeConverterDurability(ServerLevel level, LivingEntity caster, SlotResult converter, AbstractSpell spell) {

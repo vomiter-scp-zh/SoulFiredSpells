@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "a": {
+      "item": "soulfiredspells:soul_flame_amber"
+    },
+    "n": {
+      "item": "minecraft:gold_nugget"
+    }
+  },
+  "pattern": [
+    "n n",
+    "n n",
+    " a "
+  ],
+  "result": {
+    "count": 1,
+    "id": "soulfiredspells:soul_flame_necklace"
+  }
+}

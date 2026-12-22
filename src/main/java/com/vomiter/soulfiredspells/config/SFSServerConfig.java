@@ -10,8 +10,8 @@ public final class SFSServerConfig {
     public static final ModConfigSpec.BooleanValue CONSUME_CONVERTER_DURABILITY;
     public static final ModConfigSpec.BooleanValue CONVERT_SOUL_BLOCK;
 
-    public static final ModConfigSpec.ConfigValue<List<? extends String>> CONVERTABLE_FIRE_MAGIC;
-    public static final ModConfigSpec.ConfigValue<List<? extends String>> CONVERTABLE_FIRE_MAGIC_WITHOUT_DURABILITY_COST;
+    public static final ModConfigSpec.ConfigValue<List<? extends String>> CONVERTABLE_FIRE_MAGIC_BLACKLIST;
+    public static final ModConfigSpec.ConfigValue<List<? extends String>> CONVERTABLE_FIRE_MAGIC_WITHOUT_DURABILITY_COST_WHITELIST;
 
     static {
         var builder = new ModConfigSpec.Builder();
@@ -21,35 +21,14 @@ public final class SFSServerConfig {
         CONVERT_SOUL_BLOCK = builder
                 .comment("Whether sorcery soul fire can convert tagged blocks below it.")
                 .define("convert_soul_block", false);
-        CONVERTABLE_FIRE_MAGIC = builder
-                .comment("Spell IDs eligible for soul fire conversion. Durability is controlled by consume_converter_durability.")
-                .defineListAllowEmpty("convertableFireMagic", List.of(
-                        "irons_spellbooks:blaze_storm",
-                        "irons_spellbooks:burning_dash",
-                        "irons_spellbooks:fire_arrow",
-                        "irons_spellbooks:fire_breath",
-                        "irons_spellbooks:fireball",
-                        "irons_spellbooks:firebolt",
-                        "irons_spellbooks:flaming_barrage",
-                        "irons_spellbooks:flaming_strike",
-                        "irons_spellbooks:heat_surge",
-                        "irons_spellbooks:magma_bomb",
-                        "irons_spellbooks:raise_hell",
-                        "irons_spellbooks:scorch",
-                        "irons_spellbooks:wall_of_fire",
-                        "gametechbcs_spellbooks:flames_reborn",
-                        "apprenticecodex:catch_flame",
-                        "apprenticecodex:combustion_jet",
-                        "apprenticecodex:thermal_process",
-                        "apprenticecodex:magic_spear",
-                        "apprenticecodex:thermal_slice",
-                        "gametechbcs_spellbooks:meteor_storm"
-                ), () -> "irons_spellbooks:firebolt", SFSServerConfig::isSpellId);
-        CONVERTABLE_FIRE_MAGIC_WITHOUT_DURABILITY_COST = builder
-                .comment("Spell IDs eligible for conversion without durability cost, even if absent from convertableFireMagic.")
-                .defineListAllowEmpty("convertableFireMagicWithoutDurabilityCost",
-                        List.of("gametechbcs_spellbooks:flames_reborn"),
-                        () -> "gametechbcs_spellbooks:flames_reborn", SFSServerConfig::isSpellId);
+        CONVERTABLE_FIRE_MAGIC_BLACKLIST = builder
+                .comment("Built-in spell IDs to exclude from soul fire conversion. Takes precedence over the durability whitelist.")
+                .defineListAllowEmpty("convertableFireMagicBlacklist", List.of(),
+                        () -> "irons_spellbooks:firebolt", SFSServerConfig::isSpellId);
+        CONVERTABLE_FIRE_MAGIC_WITHOUT_DURABILITY_COST_WHITELIST = builder
+                .comment("Additional eligible spells that can convert without consuming durability. Does not enable conversion.")
+                .defineListAllowEmpty("convertableFireMagicWithoutDurabilityCostWhitelist", List.of(),
+                        () -> "irons_spellbooks:firebolt", SFSServerConfig::isSpellId);
         SPEC = builder.build();
     }
 

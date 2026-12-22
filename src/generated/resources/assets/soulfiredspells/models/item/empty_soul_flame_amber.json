@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "soulfiredspells:item/empty_soul_flame_amber"
+  }
+}

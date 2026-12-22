@@ -1,4 +1,0 @@
-{
-  "parent": "minecraft:block/soul_fire_side1",
-  "render_type": "minecraft:cutout"
-}
