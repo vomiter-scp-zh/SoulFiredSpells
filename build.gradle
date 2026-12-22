@@ -125,16 +125,16 @@ dependencies {
     implementation 'curse.maven:irons-spells-n-spellbooks-855414:9702219'
     implementation 'curse.maven:gtbcs-spellbooks-1125198:6312018'
     implementation 'curse.maven:gtbcs-spelllib-1194714:6164512'
+    implementation 'curse.maven:apprentices-codex-1450885:10435965'
     implementation 'curse.maven:soul-fire-d-662413:7364962'
     implementation 'curse.maven:prometheus-1365195:7364871'
 
-    // CurseMaven artifacts do not pull the upstream mods' runtime dependencies.
+    compileOnly 'curse.maven:geckolib-388172:9939003'
     runtimeOnly 'curse.maven:geckolib-388172:9939003'
     runtimeOnly 'curse.maven:playeranimator-658587:6024462'
     runtimeOnly 'curse.maven:irons-lib-1492763:9687938'
     runtimeOnly 'curse.maven:cobweb-968456:7186943'
 
-    // Optional compatibility APIs and local testing, not published dependencies.
     compileOnly 'curse.maven:irons-arms-n-artifice-spellbullet-1782099:10269764'
     compileOnly 'curse.maven:irons-artifice-1650193:9618954'
     localRuntime 'curse.maven:irons-arms-n-artifice-spellbullet-1782099:10269764'

@@ -38,6 +38,11 @@ public final class SFSServerConfig {
                         "irons_spellbooks:scorch",
                         "irons_spellbooks:wall_of_fire",
                         "gametechbcs_spellbooks:flames_reborn",
+                        "apprenticecodex:catch_flame",
+                        "apprenticecodex:combustion_jet",
+                        "apprenticecodex:thermal_process",
+                        "apprenticecodex:magic_spear",
+                        "apprenticecodex:thermal_slice",
                         "gametechbcs_spellbooks:meteor_storm"
                 ), () -> "irons_spellbooks:firebolt", SFSServerConfig::isSpellId);
         CONVERTABLE_FIRE_MAGIC_WITHOUT_DURABILITY_COST = builder
