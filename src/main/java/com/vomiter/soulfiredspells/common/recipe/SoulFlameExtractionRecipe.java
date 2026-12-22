@@ -19,9 +19,9 @@ import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.level.Level;
 
 public final class SoulFlameExtractionRecipe extends CustomRecipe {
-    private static final ResourceKey<Enchantment> SOUL_FIRE_ASPECT = ResourceKey.create(
+    public static final ResourceKey<Enchantment> SOUL_FIRE_ASPECT = ResourceKey.create(
             Registries.ENCHANTMENT, ResourceLocation.withDefaultNamespace("soul_fire_aspect"));
-    private static final ResourceKey<Enchantment> SOUL_FLAME = ResourceKey.create(
+    public static final ResourceKey<Enchantment> SOUL_FLAME = ResourceKey.create(
             Registries.ENCHANTMENT, ResourceLocation.withDefaultNamespace("soul_flame"));
 
     public SoulFlameExtractionRecipe(CraftingBookCategory category) {

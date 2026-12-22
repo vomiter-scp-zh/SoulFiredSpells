@@ -3,5 +3,7 @@
   "item.soulfiredspells.empty_soul_flame_amber": "Empty Soul Flame Amber",
   "item.soulfiredspells.soul_flame_amber": "Soul Flame Amber",
   "item.soulfiredspells.soul_flame_necklace": "Soul Flame Necklace",
-  "item.soulfiredspells.soul_flame_ring": "Soul Flame Ring"
+  "item.soulfiredspells.soul_flame_ring": "Soul Flame Ring",
+  "jei.soulfiredspells.soul_flame_extraction.book": "An enchanted book with no enchantments remaining becomes a regular book.",
+  "jei.soulfiredspells.soul_flame_extraction.remainder": "Returns the original item with only soul fire enchantment removed."
 }

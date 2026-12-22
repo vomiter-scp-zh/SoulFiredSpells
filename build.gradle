@@ -139,6 +139,9 @@ dependencies {
     compileOnly 'curse.maven:irons-artifice-1650193:9618954'
     localRuntime 'curse.maven:irons-arms-n-artifice-spellbullet-1782099:10269764'
     localRuntime 'curse.maven:irons-artifice-1650193:9618954'
+
+    implementation "curse.maven:mezzconfig-1689768:10459378"
+    implementation "curse.maven:jei-238222:9882346"
 }
 
 // This block of code expands all declared replace properties in the specified resource targets.
