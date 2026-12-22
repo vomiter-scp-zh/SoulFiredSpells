@@ -1,10 +1,8 @@
 package com.vomiter.soulfiredspells.registry;
 
 import com.vomiter.soulfiredspells.SoulFiredSpells;
-import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
 import net.neoforged.bus.api.IEventBus;
-import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
 import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
@@ -25,15 +23,5 @@ public final class SFSItems {
 
     static void register(IEventBus bus) {
         ITEMS.register(bus);
-        bus.addListener(SFSItems::addCreativeItems);
-    }
-
-    private static void addCreativeItems(BuildCreativeModeTabContentsEvent event) {
-        if (event.getTabKey().equals(CreativeModeTabs.INGREDIENTS)) {
-            event.accept(EMPTY_SOUL_FLAME_AMBER.get());
-            event.accept(SOUL_FLAME_AMBER.get());
-            event.accept(SOUL_FLAME_NECKLACE.get());
-            event.accept(SOUL_FLAME_RING.get());
-        }
     }
 }

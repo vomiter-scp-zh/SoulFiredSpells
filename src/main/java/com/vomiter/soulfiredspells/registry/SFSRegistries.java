@@ -26,6 +26,7 @@ public final class SFSRegistries {
         ATTACHMENTS.register(bus);
         SFSBlocks.register(bus);
         SFSItems.register(bus);
+        SFSCreativeTabs.register(bus);
         SFSRecipeSerializers.register(bus);
         SFSEntities.register(bus);
         SFSParticles.register(bus);

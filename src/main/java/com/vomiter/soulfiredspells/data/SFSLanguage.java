@@ -17,6 +17,7 @@ final class SFSLanguage extends LanguageProvider {
     @Override
     protected void addTranslations() {
         if (locale.equals("zh_tw")) {
+            add("itemGroup.soulfiredspells", "靈魂烈焰法術");
             addItem(SFSItems.EMPTY_SOUL_FLAME_AMBER, "空靈魂烈焰琥珀");
             addItem(SFSItems.SOUL_FLAME_AMBER, "靈魂烈焰琥珀");
             addItem(SFSItems.SOUL_FLAME_NECKLACE, "靈魂烈焰項鍊");
@@ -25,6 +26,7 @@ final class SFSLanguage extends LanguageProvider {
             add("jei.soulfiredspells.soul_flame_extraction.remainder", "返還原物品，只移除靈魂火附魔。");
             add("jei.soulfiredspells.soul_flame_extraction.book", "若附魔書不再有附魔，則返還普通書。");
         } else {
+            add("itemGroup.soulfiredspells", "Soul Fire'd Spells");
             addItem(SFSItems.EMPTY_SOUL_FLAME_AMBER, "Empty Soul Flame Amber");
             addItem(SFSItems.SOUL_FLAME_AMBER, "Soul Flame Amber");
             addItem(SFSItems.SOUL_FLAME_NECKLACE, "Soul Flame Necklace");

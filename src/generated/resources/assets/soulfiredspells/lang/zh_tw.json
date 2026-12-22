@@ -4,6 +4,7 @@
   "item.soulfiredspells.soul_flame_amber": "靈魂烈焰琥珀",
   "item.soulfiredspells.soul_flame_necklace": "靈魂烈焰項鍊",
   "item.soulfiredspells.soul_flame_ring": "靈魂烈焰戒指",
+  "itemGroup.soulfiredspells": "靈魂烈焰法術",
   "jei.soulfiredspells.soul_flame_extraction.book": "若附魔書不再有附魔，則返還普通書。",
   "jei.soulfiredspells.soul_flame_extraction.remainder": "返還原物品，只移除靈魂火附魔。"
 }
