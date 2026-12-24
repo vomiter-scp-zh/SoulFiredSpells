@@ -1,7 +1,7 @@
 package com.vomiter.soulfiredspells.mixin.compat.apprentice.thermal_slice;
 
-import com.vomiter.soulfiredspells.compat.apprentice.ApprenticeEntitySoulMarker;
 import com.vomiter.soulfiredspells.common.conversion.SFSFlag;
+import com.vomiter.soulfiredspells.compat.ICompatEntitySoulMarker;
 import io.redspace.ironsspellbooks.api.magic.MagicData;
 import jp.aquafactory.apprenticecodex.spell.thermalslice.ThermalSlice;
 import jp.aquafactory.apprenticecodex.spell.thermalslice.ThermalSliceKatanaEntity;
@@ -20,11 +20,11 @@ public abstract class ThermalSliceSpellMixin {
     private void sfs$mark(Level level, int spellLevel, LivingEntity caster, MagicData magicData,
                                        ThermalSliceKatanaEntity katana, CallbackInfo ci) {
         // The katana already exists from onServerPreCast; mark it during the committed cast.
-        ((ApprenticeEntitySoulMarker) katana).sfs$setSoul(SFSFlag.shouldConvert());
+        ((ICompatEntitySoulMarker) katana).sfs$setSoul(SFSFlag.shouldConvert());
     }
 
     @Inject(method = "onCastNoWeapon(Lnet/minecraft/world/level/Level;ILnet/minecraft/world/entity/LivingEntity;Lio/redspace/ironsspellbooks/api/magic/MagicData;)Ljp/aquafactory/apprenticecodex/spell/thermalslice/ThermalSliceKatanaEntity;", at = @At("RETURN"))
     private void sfs$mark(Level level, int spellLevel, LivingEntity entity, MagicData playerMagicData, CallbackInfoReturnable<ThermalSliceKatanaEntity> cir){
-        ((ApprenticeEntitySoulMarker) cir.getReturnValue()).sfs$setSoul(SFSFlag.shouldConvert());
+        ((ICompatEntitySoulMarker) cir.getReturnValue()).sfs$setSoul(SFSFlag.shouldConvert());
     }
 }

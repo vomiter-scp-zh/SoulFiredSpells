@@ -17,6 +17,9 @@ public final class SFSMixinPlugin implements IMixinConfigPlugin {
         if (mixinClassName.equals(COMPAT + "spellbullet.ApprenticeSpellBulletMixin")) {
             return isLoaded("irons_spell_bullet") && isLoaded("apprenticecodex");
         }
+        if (mixinClassName.startsWith(COMPAT + "hazen.")) {
+            return isLoaded("hazennstuff");
+        }
         if (mixinClassName.startsWith(COMPAT + "apprentice.")) {
             return isLoaded("apprenticecodex");
         }

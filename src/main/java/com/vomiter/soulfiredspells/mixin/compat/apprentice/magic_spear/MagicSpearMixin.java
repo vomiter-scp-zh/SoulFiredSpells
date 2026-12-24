@@ -4,7 +4,7 @@ import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.vomiter.soulfiredspells.client.texture.SoulFirePalette;
 import com.vomiter.soulfiredspells.common.conversion.SFSFlag;
-import com.vomiter.soulfiredspells.compat.apprentice.ApprenticeEntitySoulMarker;
+import com.vomiter.soulfiredspells.compat.ICompatEntitySoulMarker;
 import jp.aquafactory.apprenticecodex.particle.AdditiveGlowParticleOptions;
 import jp.aquafactory.apprenticecodex.spell.magicspear.MagicSpearMissileEntity;
 import net.minecraft.network.syncher.EntityDataAccessor;
@@ -20,7 +20,7 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(MagicSpearMissileEntity.class)
-public abstract class MagicSpearMixin extends Entity implements ApprenticeEntitySoulMarker {
+public abstract class MagicSpearMixin extends Entity implements ICompatEntitySoulMarker {
     @Unique
     private static final EntityDataAccessor<Boolean> SFS_SOUL =
             SynchedEntityData.defineId(MagicSpearMissileEntity.class, EntityDataSerializers.BOOLEAN);

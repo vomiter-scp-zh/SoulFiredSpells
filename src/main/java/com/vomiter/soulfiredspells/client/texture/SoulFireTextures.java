@@ -14,6 +14,7 @@ import org.jetbrains.annotations.NotNull;
 import org.spongepowered.asm.mixin.Unique;
 
 import java.io.IOException;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Function;
 
@@ -113,7 +114,7 @@ public final class SoulFireTextures {
             "irons_spellbooks:item/scroll_fire"
     );
 
-    public static final List<String> PARTICLE_SPRITES = List.of(
+    public static final List<String> PARTICLE_SPRITES = new ArrayList<>(List.of(
             "irons_spellbooks:particle/dragon_fire_1",
             "irons_spellbooks:particle/dragon_fire_2",
             "irons_spellbooks:particle/dragon_fire_3",
@@ -138,7 +139,7 @@ public final class SoulFireTextures {
             "irons_spellbooks:particle/fiery_smoke_9",
             "minecraft:particle/flame",
             "minecraft:particle/lava"
-    );
+    ));
 
     public interface ISprites {
         @Unique

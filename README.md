@@ -16,6 +16,8 @@ This mod adds compatibility between [Iron's Spells 'n Spellbooks](https://www.cu
 | Iron's Spells 'n Spellbooks | Blaze Storm, Burning Dash, Fire Arrow, Fireball, Firebolt, Fire Breath, Flaming Barrage, Flaming Strike, Heat Surge, Magma Bomb, Raise Hell, Scorch, Wall of Fire | Yes |
 | GTBC's Spellbooks | Flames Reborn, Meteor Storm | Yes |
 | Apprentice's Codex | Catch Flame, Combustion Jet, Thermal Process, Thermal Slice | Yes |
+| Hazen ’N Stuff | Cinderous Step, Fiery Dagger (including Cinderous equipment variant), Scorching Slash | Yes |
+| Hazen ’N Stuff | Soul Flame Bolt, Soul Flaming Strike | Already soul fire; not converted |
 | Any mod | All other spells, including Artisan Smash and Magic Spear | Not convertible |
 
 - Servers can exclude spells from the convertible list. 

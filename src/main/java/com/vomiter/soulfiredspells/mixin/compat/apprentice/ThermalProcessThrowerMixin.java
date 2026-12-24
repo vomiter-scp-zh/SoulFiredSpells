@@ -4,7 +4,7 @@ import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.vomiter.soulfiredspells.common.conversion.SFSFlag;
-import com.vomiter.soulfiredspells.compat.apprentice.ApprenticeEntitySoulMarker;
+import com.vomiter.soulfiredspells.compat.ICompatEntitySoulMarker;
 import jp.aquafactory.apprenticecodex.spell.thermalprocess.ThermalProcessThrowerEntity;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
@@ -20,7 +20,7 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(ThermalProcessThrowerEntity.class)
-public abstract class ThermalProcessThrowerMixin extends Entity implements ApprenticeEntitySoulMarker {
+public abstract class ThermalProcessThrowerMixin extends Entity implements ICompatEntitySoulMarker {
     @Unique
     private static final EntityDataAccessor<Boolean> SFS_SOUL =
             SynchedEntityData.defineId(ThermalProcessThrowerEntity.class, EntityDataSerializers.BOOLEAN);

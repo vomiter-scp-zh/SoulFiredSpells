@@ -6,7 +6,7 @@ import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.llamalad7.mixinextras.sugar.Local;
 import com.vomiter.soulfiredspells.client.texture.SoulFireTextures;
 import com.vomiter.soulfiredspells.common.conversion.SFSFlag;
-import com.vomiter.soulfiredspells.compat.apprentice.ApprenticeEntitySoulMarker;
+import com.vomiter.soulfiredspells.compat.ICompatEntitySoulMarker;
 import jp.aquafactory.apprenticecodex.spell.thermalslice.ThermalSliceKatanaEntity;
 import jp.aquafactory.apprenticecodex.spell.thermalslice.ThermalSliceKatanaRenderer;
 import net.minecraft.client.renderer.RenderType;
@@ -19,7 +19,7 @@ import org.spongepowered.asm.mixin.injection.At;
 public abstract class ThermalSliceRendererMixin {
     @WrapMethod(method = "spawnFlameParticle", remap = false)
     private static void sfs$bladeTrail(ThermalSliceKatanaEntity entity, Vec3 position, Operation<Void> original) {
-        try (var ignored = SFSFlag.enter(((ApprenticeEntitySoulMarker) entity).sfs$isSoul())) {
+        try (var ignored = SFSFlag.enter(((ICompatEntitySoulMarker) entity).sfs$isSoul())) {
             original.call(entity, position);
         }
     }
@@ -30,7 +30,7 @@ public abstract class ThermalSliceRendererMixin {
     )
     private RenderType sfs$thermalBladeTexture(
             ResourceLocation location, Operation<RenderType> original, @Local ThermalSliceKatanaEntity katana) {
-        var visual = (ApprenticeEntitySoulMarker) katana;
+        var visual = (ICompatEntitySoulMarker) katana;
         return original.call(visual.sfs$isSoul() ? SoulFireTextures.texture(location) : location);
     }
 }

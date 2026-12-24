@@ -3,7 +3,7 @@ package com.vomiter.soulfiredspells.mixin.compat.apprentice.thermal_slice;
 import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.vomiter.soulfiredspells.common.conversion.SFSFlag;
-import com.vomiter.soulfiredspells.compat.apprentice.ApprenticeEntitySoulMarker;
+import com.vomiter.soulfiredspells.compat.ICompatEntitySoulMarker;
 import jp.aquafactory.apprenticecodex.spell.thermalslice.ThermalSliceKatanaEntity;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
@@ -18,7 +18,7 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(ThermalSliceKatanaEntity.class)
-public abstract class ThermalSliceMixin extends Entity implements ApprenticeEntitySoulMarker {
+public abstract class ThermalSliceMixin extends Entity implements ICompatEntitySoulMarker {
     @Unique
     private static final EntityDataAccessor<Boolean> SFS_SOUL =
             SynchedEntityData.defineId(ThermalSliceKatanaEntity.class, EntityDataSerializers.BOOLEAN);

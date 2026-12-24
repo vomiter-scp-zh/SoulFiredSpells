@@ -31,13 +31,15 @@ import top.theillusivec4.curios.api.CuriosApi;
 import top.theillusivec4.curios.api.SlotResult;
 import top.theillusivec4.curios.api.event.CurioChangeEvent;
 
+import java.util.Collections;
+import java.util.HashSet;
 import java.util.Optional;
 import java.util.Set;
 import java.util.UUID;
 import java.util.function.Predicate;
 
 public final class SoulConversionHelpers {
-    private static final Set<String> CONVERTABLE_FIRE_MAGIC = Set.of(
+    private static final Set<String> CONVERTABLE_FIRE_MAGIC = new HashSet<>(Set.of(
             "irons_spellbooks:blaze_storm",
             "irons_spellbooks:burning_dash",
             "irons_spellbooks:fire_arrow",
@@ -57,7 +59,7 @@ public final class SoulConversionHelpers {
             "apprenticecodex:thermal_process",
             "apprenticecodex:thermal_slice",
             "gametechbcs_spellbooks:meteor_storm"
-    );
+    ));
 
     public static final TagKey<Item> SOUL_FLAME_CONVERTER = TagKey.create(
             Registries.ITEM, ResourceLocation.fromNamespaceAndPath(SoulFiredSpells.MODID, "soul_flame_converter")
@@ -67,6 +69,10 @@ public final class SoulConversionHelpers {
                     + SpinAttackType.FIRE.textureId().getPath().substring("textures/".length())), SpinAttackType.FIRE.fullbright());
 
     private SoulConversionHelpers() {}
+
+    public static void addConvertibleSpells(String... spellIds) {
+        Collections.addAll(CONVERTABLE_FIRE_MAGIC, spellIds);
+    }
 
     public static void interuptFireMagic(ServerPlayer player) {
         if (isCastingConvertableFireMagic(MagicData.getPlayerMagicData(player))) {

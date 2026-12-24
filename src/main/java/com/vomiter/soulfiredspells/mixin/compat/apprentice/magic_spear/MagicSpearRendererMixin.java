@@ -7,7 +7,7 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.vomiter.soulfiredspells.client.texture.SoulFirePalette;
 import com.vomiter.soulfiredspells.client.texture.SoulFireTextures;
-import com.vomiter.soulfiredspells.compat.apprentice.ApprenticeEntitySoulMarker;
+import com.vomiter.soulfiredspells.compat.ICompatEntitySoulMarker;
 import jp.aquafactory.apprenticecodex.renderer.ApprenticeRenderTypes;
 import jp.aquafactory.apprenticecodex.spell.magicspear.MagicSpearMissileEntity;
 import jp.aquafactory.apprenticecodex.spell.magicspear.MagicSpearMissileRenderer;
@@ -40,7 +40,7 @@ public class MagicSpearRendererMixin {
                 | (Math.round(green * 255F) << 8)
                 | Math.round(red * 255F);
         int mapped = SoulFirePalette.recolorAbgr(abgr);
-        if (((ApprenticeEntitySoulMarker)spear).sfs$isSoul()) original.call(poseStack, buffer, size, alpha,
+        if (((ICompatEntitySoulMarker)spear).sfs$isSoul()) original.call(poseStack, buffer, size, alpha,
                 (mapped & 0xFF) / 255F,
                 ((mapped >>> 8) & 0xFF) / 255F,
                 ((mapped >>> 16) & 0xFF) / 255F,
@@ -52,7 +52,7 @@ public class MagicSpearRendererMixin {
 
     @WrapOperation(method = "renderRecursively(Lcom/mojang/blaze3d/vertex/PoseStack;Ljp/aquafactory/apprenticecodex/spell/magicspear/MagicSpearMissileEntity;Lsoftware/bernie/geckolib/cache/object/GeoBone;Lnet/minecraft/client/renderer/RenderType;Lnet/minecraft/client/renderer/MultiBufferSource;Lcom/mojang/blaze3d/vertex/VertexConsumer;ZFIII)V", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/MultiBufferSource;getBuffer(Lnet/minecraft/client/renderer/RenderType;)Lcom/mojang/blaze3d/vertex/VertexConsumer;"))
     private VertexConsumer sfs$getBuffer(MultiBufferSource instance, RenderType renderType, Operation<VertexConsumer> original, @Local(argsOnly = true) MagicSpearMissileEntity entity){
-        if (renderType == emissiveRenderType && ((ApprenticeEntitySoulMarker)entity).sfs$isSoul()){
+        if (renderType == emissiveRenderType && ((ICompatEntitySoulMarker)entity).sfs$isSoul()){
             if (sfs$emissiveRenderType == null){
                 sfs$emissiveRenderType = ApprenticeRenderTypes.entityAdditiveGlowNoCull("magic_spear_missile_core_additive", SoulFireTextures.texture(MISSILE_TEXTURE));
             }

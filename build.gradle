@@ -27,6 +27,10 @@ sourceSets.main.resources {
 }
 
 repositories {
+    maven {
+        url = 'https://api.modrinth.com/maven'
+        content { includeGroup 'maven.modrinth' }
+    }
     exclusiveContent {
         forRepository {
             maven { url = 'https://www.cursemaven.com' }
@@ -126,6 +130,13 @@ dependencies {
     implementation 'curse.maven:gtbcs-spellbooks-1125198:6312018'
     implementation 'curse.maven:gtbcs-spelllib-1194714:6164512'
     implementation 'curse.maven:apprentices-codex-1450885:10435965'
+    compileOnly 'curse.maven:hazen-n-stuff-1231627:8277644'
+    compileOnly 'maven.modrinth:hazentouvelib:YX7dC2gE'
+    localRuntime 'curse.maven:hazen-n-stuff-1231627:8277644'
+    localRuntime 'maven.modrinth:hazentouvelib:YX7dC2gE'
+    localRuntime 'curse.maven:azurelib-817423:8267374'
+    localRuntime 'curse.maven:aces-spell-utils-1299492:8466924'
+    localRuntime 'curse.maven:caelus-308989:5694215'
     implementation 'curse.maven:soul-fire-d-662413:7364962'
     implementation 'curse.maven:prometheus-1365195:7364871'
 
