@@ -21,7 +21,7 @@ public class ScrollItemRendererMixin {
     @Inject(method = "getModel", at = @At("RETURN"), cancellable = true)
     private void sfs$selectSoulFireScroll(ItemStack stack, Level level, LivingEntity entity, int seed,
                                          CallbackInfoReturnable<BakedModel> cir) {
-        if (!stack.is(ItemRegistry.SCROLL.get()) || !SFSClientConfig.RECOLOR_FIRE_SCROLLS.get()) {
+        if (!stack.is(ItemRegistry.SCROLL.get()) || !SFSClientConfig.RECOLOR_SPELL_SCROLLS.get()) {
             return;
         }
 

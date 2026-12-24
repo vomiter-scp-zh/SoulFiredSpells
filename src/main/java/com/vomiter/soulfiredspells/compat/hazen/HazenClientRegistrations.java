@@ -12,6 +12,6 @@ final class HazenClientRegistrations {
     }
 
     private static void particles(RegisterParticleProvidersEvent event) {
-        event.registerSpriteSet(HazenRegistries.SOUL_SCORCHING_SLASH.get(), ScorchingSlash.Provider::new);
+        event.registerSpriteSet(HazenParticles.SOUL_SCORCHING_SLASH.get(), ScorchingSlash.Provider::new);
     }
 }

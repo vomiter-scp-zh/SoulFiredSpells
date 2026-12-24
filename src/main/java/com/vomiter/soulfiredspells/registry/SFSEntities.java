@@ -30,16 +30,16 @@ public final class SFSEntities {
     private static final Map<Supplier<? extends EntityType<?>>, Supplier<? extends EntityType<?>>> TYPES_BY_ORIGINAL = new LinkedHashMap<>();
 
     public static final DeferredHolder<EntityType<?>, EntityType<FireboltProjectile>> SOUL_FIREBOLT =
-            add("firebolt", EntityRegistry.FIREBOLT_PROJECTILE, SoulFireBoltProjectile::new, .5F, .5F, 64);
+            add("firebolt", EntityRegistry.FIREBOLT_PROJECTILE, SoulFireboltProjectile::new, .5F, .5F, 64);
 
     public static final DeferredHolder<EntityType<?>, EntityType<FireArrowProjectile>> SOUL_FIRE_ARROW =
             add("fire_arrow", EntityRegistry.FIRE_ARROW_PROJECTILE, SoulFireArrowProjectile::new, .8F, .8F, 64);
 
     public static final DeferredHolder<EntityType<?>, EntityType<SmallMagicFireball>> SOUL_SMALL_FIREBALL =
-            add("small_fireball", EntityRegistry.SMALL_FIREBALL_PROJECTILE, SoulSmallMagicFireBall::new, .5F, .5F, 64);
+            add("small_fireball", EntityRegistry.SMALL_FIREBALL_PROJECTILE, SoulSmallMagicFireball::new, .5F, .5F, 64);
 
     public static final DeferredHolder<EntityType<?>, EntityType<MagicFireball>> SOUL_FIREBALL =
-            add("fireball", EntityRegistry.MAGIC_FIREBALL, SoulMagicFireBall::new, 1, 1, 4);
+            add("fireball", EntityRegistry.MAGIC_FIREBALL, SoulMagicFireball::new, 1, 1, 4);
 
     public static final DeferredHolder<EntityType<?>, EntityType<FireBreathProjectile>> SOUL_FIRE_BREATH =
             add("fire_breath", EntityRegistry.FIRE_BREATH_PROJECTILE, SoulFireBreathProjectile::new, 1, 1, 64);

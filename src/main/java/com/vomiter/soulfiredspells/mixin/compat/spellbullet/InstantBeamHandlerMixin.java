@@ -13,7 +13,7 @@ import net.minecraft.world.phys.Vec3;
 import org.spongepowered.asm.mixin.Mixin;
 
 @Mixin(InstantBeamHandler.class)
-public class InstantBeanHandlerMixin {
+public class InstantBeamHandlerMixin {
     @WrapMethod(method = "configureAndSpawnCone")
     private static void sfs$fireBreath(ServerLevel level, LivingEntity shooter, Vec3 origin, Vec3 direction, AbstractSpell spell, float damage, AbstractConeProjectile cone, ParticleOptions primaryParticle, ParticleOptions secondaryParticle, Operation<Void> original){
         original.call(level, shooter, origin, direction, spell, damage, (AbstractConeProjectile)SoulConversionHelpers.convertOrRemain(cone), primaryParticle, secondaryParticle);

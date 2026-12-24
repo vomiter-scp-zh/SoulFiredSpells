@@ -35,7 +35,7 @@ This mod adds compatibility between [Iron's Spells 'n Spellbooks](https://www.cu
 - It ignites entities with Soul Fire, which takes 2hp (1 heart) per second. (This behavior is governed by Soul Fire'd).
 - Unlike Vanilla Soul Fire Block being restricted on Soul Sand and Soul Soil, it can exist on any block.
 - Over time, Sorcery Soul Fire may change into vanilla Soul Fire or ordinary Fire depending on the block beneath.
-- The optional `convert_soul_block` server config lets Sorcery Soul Fire turn sand beneath it into soul sand and dirt into soul soil. This is off by default.
+- The optional `convertSoulBlock` server config lets Sorcery Soul Fire turn sand beneath it into soul sand and dirt into soul soil. This is off by default.
 
 ## Client Rendering
 - When wearing a converter, icons and scrolls of convertible spells are recolored programmatically.

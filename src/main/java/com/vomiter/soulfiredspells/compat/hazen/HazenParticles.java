@@ -11,7 +11,7 @@ import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
-public final class HazenRegistries {
+public final class HazenParticles {
     private static final DeferredRegister<ParticleType<?>> PARTICLES =
             DeferredRegister.create(Registries.PARTICLE_TYPE, SoulFiredSpells.MODID);
 
@@ -43,5 +43,5 @@ public final class HazenRegistries {
         }
     }
 
-    private HazenRegistries() {}
+    private HazenParticles() {}
 }

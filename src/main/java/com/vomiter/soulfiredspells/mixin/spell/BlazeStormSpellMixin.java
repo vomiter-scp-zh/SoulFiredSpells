@@ -13,7 +13,7 @@ import org.spongepowered.asm.mixin.Mixin;
 @Mixin(BlazeStormSpell.class)
 public class BlazeStormSpellMixin {
     @WrapMethod(method = "shootBlazeFireball")
-    private void sfs$shootBlazeFireBall(Level world, int spellLevel, LivingEntity entity, Operation<Void> original){
+    private void sfs$shootBlazeFireball(Level world, int spellLevel, LivingEntity entity, Operation<Void> original){
         boolean soulConversion = SoulConversionHelpers.canConvertFireMagic((AbstractSpell) (Object) this)
                 && SoulConversionHelpers.findSoulFlameConverter(entity).isPresent();
         try(var ignore = SFSFlag.enter(soulConversion)){

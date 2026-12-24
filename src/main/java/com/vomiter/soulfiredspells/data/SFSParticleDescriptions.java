@@ -25,7 +25,7 @@ public final class SFSParticleDescriptions implements DataProvider {
                 SFSParticles.FIRE_EMITTER.getId(), frames("dragon_fire_", 1, 3),
                 SFSParticles.EMBERS.getId(), frames("dragon_fire_", 4, 8),
                 SFSParticles.FIERY_SMOKE.getId(), frames("fiery_smoke_", 0, 9),
-                SFSParticles.STRIKE.getId(), frames("flame_strike_", 1, 4),
+                SFSParticles.FLAME_STRIKE.getId(), frames("flame_strike_", 1, 4),
                 SFSParticles.FLAME.getId(), List.of(ResourceLocation.withDefaultNamespace("particle/flame")),
                 SFSParticles.LAVA.getId(), List.of(ResourceLocation.withDefaultNamespace("particle/lava"))
         ));

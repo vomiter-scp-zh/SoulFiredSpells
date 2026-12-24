@@ -13,8 +13,8 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
 import org.jetbrains.annotations.NotNull;
 
-public class SoulSmallMagicFireBall extends SmallMagicFireball implements IEntityInheritor{
-    public SoulSmallMagicFireBall(EntityType<? extends Projectile> pEntityType, Level pLevel) {
+public class SoulSmallMagicFireball extends SmallMagicFireball implements IEntityInheritor{
+    public SoulSmallMagicFireball(EntityType<? extends Projectile> pEntityType, Level pLevel) {
         super(pEntityType, pLevel);
     }
 

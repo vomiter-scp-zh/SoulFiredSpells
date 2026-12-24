@@ -12,7 +12,7 @@ public class SFSParticleProviders {
         event.registerSpriteSet(SFSParticles.FIRE_EMITTER.get(), FireParticle.Provider::new);
         event.registerSpriteSet(SFSParticles.EMBERS.get(), EmberParticle.Provider::new);
         event.registerSpriteSet(SFSParticles.FIERY_SMOKE.get(), FierySmokeParticle.Provider::new);
-        event.registerSpriteSet(SFSParticles.STRIKE.get(), FlameStrikeParticle.Provider::new);
+        event.registerSpriteSet(SFSParticles.FLAME_STRIKE.get(), FlameStrikeParticle.Provider::new);
         event.registerSpriteSet(SFSParticles.FLAME.get(), FlameParticle.Provider::new);
         event.registerSpriteSet(SFSParticles.LAVA.get(), LavaParticle.Provider::new);
     }

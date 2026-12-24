@@ -22,7 +22,7 @@ public final class HazenCompat {
     public static void init(IEventBus bus) {
         if (!ModList.get().isLoaded("hazennstuff")) return;
 
-        HazenRegistries.register(bus);
+        HazenParticles.register(bus);
         SoulConversionHelpers.addConvertibleSpells(
                 "hazennstuff:cinderous_step",
                 "hazennstuff:fiery_dagger",
@@ -37,7 +37,7 @@ public final class HazenCompat {
     private static void gatherData(GatherDataEvent event) {
         if (event.includeClient()) {
             var sprites = PARTICLE_SPRITES.stream().map(ResourceLocation::parse).toList();
-            var descriptions = Map.of(HazenRegistries.SOUL_SCORCHING_SLASH.getId(), sprites);
+            var descriptions = Map.of(HazenParticles.SOUL_SCORCHING_SLASH.getId(), sprites);
             event.getGenerator().addProvider(true, new SFSParticleDescriptions(
                     event.getGenerator().getPackOutput(), "SFS Hazen particle descriptions", descriptions));
         }

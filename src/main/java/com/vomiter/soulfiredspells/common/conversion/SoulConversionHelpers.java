@@ -39,7 +39,7 @@ import java.util.UUID;
 import java.util.function.Predicate;
 
 public final class SoulConversionHelpers {
-    private static final Set<String> CONVERTABLE_FIRE_MAGIC = new HashSet<>(Set.of(
+    private static final Set<String> CONVERTIBLE_FIRE_MAGIC = new HashSet<>(Set.of(
             "irons_spellbooks:blaze_storm",
             "irons_spellbooks:burning_dash",
             "irons_spellbooks:fire_arrow",
@@ -71,16 +71,16 @@ public final class SoulConversionHelpers {
     private SoulConversionHelpers() {}
 
     public static void addConvertibleSpells(String... spellIds) {
-        Collections.addAll(CONVERTABLE_FIRE_MAGIC, spellIds);
+        Collections.addAll(CONVERTIBLE_FIRE_MAGIC, spellIds);
     }
 
-    public static void interuptFireMagic(ServerPlayer player) {
-        if (isCastingConvertableFireMagic(MagicData.getPlayerMagicData(player))) {
+    public static void interruptFireMagic(ServerPlayer player) {
+        if (isCastingConvertibleFireMagic(MagicData.getPlayerMagicData(player))) {
             Utils.serverSideCancelCast(player);
         }
     }
 
-    private static boolean isCastingConvertableFireMagic(MagicData data) {
+    private static boolean isCastingConvertibleFireMagic(MagicData data) {
         return data.isCasting() && canConvertFireMagic(data.getCastingSpell().getSpell());
     }
 
@@ -89,8 +89,8 @@ public final class SoulConversionHelpers {
             return false;
         }
         String id = spell.getSpellResource().toString();
-        return CONVERTABLE_FIRE_MAGIC.contains(id)
-                && !SFSServerConfig.CONVERTABLE_FIRE_MAGIC_BLACKLIST.get().contains(id);
+        return CONVERTIBLE_FIRE_MAGIC.contains(id)
+                && !SFSServerConfig.CONVERTIBLE_FIRE_MAGIC_BLACKLIST.get().contains(id);
     }
 
     public static void onSoulSpellDamage(LivingIncomingDamageEvent event) {
@@ -147,6 +147,6 @@ public final class SoulConversionHelpers {
     public static void onChangeCurios(CurioChangeEvent event){
         boolean changedConverter = event.getFrom().is(SOUL_FLAME_CONVERTER) || event.getTo().is(SOUL_FLAME_CONVERTER);
 
-        if (changedConverter && findSoulFlameConverter(event.getEntity()).isEmpty() && event.getEntity() instanceof ServerPlayer player) interuptFireMagic(player);
+        if (changedConverter && findSoulFlameConverter(event.getEntity()).isEmpty() && event.getEntity() instanceof ServerPlayer player) interruptFireMagic(player);
     }
 }

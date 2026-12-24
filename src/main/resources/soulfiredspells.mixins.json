@@ -22,7 +22,7 @@
     "compat.spellbullet.AddonSpellBulletHandlerMixin",
     "compat.spellbullet.ApprenticeSpellBulletMixin",
     "compat.spellbullet.GunPlayEventMixin",
-    "compat.spellbullet.InstantBeanHandlerMixin",
+    "compat.spellbullet.InstantBeamHandlerMixin",
     "compat.spellbullet.SpellProjectileFactoryMixin",
     "core.AbstractSpellMixin",
     "core.DamageSourcesMixin",

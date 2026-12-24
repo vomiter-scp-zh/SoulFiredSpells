@@ -9,8 +9,8 @@ import net.minecraft.world.phys.HitResult;
 import org.jetbrains.annotations.NotNull;
 import org.spongepowered.asm.mixin.Mixin;
 
-public class SoulMagicFireBall extends MagicFireball implements IEntityInheritor {
-    public SoulMagicFireBall(EntityType<? extends Projectile> pEntityType, Level pLevel) {
+public class SoulMagicFireball extends MagicFireball implements IEntityInheritor {
+    public SoulMagicFireball(EntityType<? extends Projectile> pEntityType, Level pLevel) {
         super(pEntityType, pLevel);
     }
 

@@ -9,12 +9,12 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.EntityHitResult;
 import org.jetbrains.annotations.NotNull;
 
-public class SoulFireBoltProjectile extends FireboltProjectile implements IEntityInheritor {
-    public SoulFireBoltProjectile(EntityType<? extends FireboltProjectile> entityType, Level level) {
+public class SoulFireboltProjectile extends FireboltProjectile implements IEntityInheritor {
+    public SoulFireboltProjectile(EntityType<? extends FireboltProjectile> entityType, Level level) {
         super(entityType, level);
     }
 
-    public SoulFireBoltProjectile(Level instance) {
+    public SoulFireboltProjectile(Level instance) {
         super(SFSEntities.SOUL_FIREBOLT.get(), instance);
     }
 

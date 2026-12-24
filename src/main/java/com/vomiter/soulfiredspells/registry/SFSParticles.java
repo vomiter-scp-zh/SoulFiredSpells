@@ -30,7 +30,7 @@ public final class SFSParticles {
     public static final DeferredHolder<ParticleType<?>, SimpleParticleType> FIERY_SMOKE = simple("soul_cast_fiery_smoke");
     public static final DeferredHolder<ParticleType<?>, SimpleParticleType> FLAME = simple("soul_cast_flame");
     public static final DeferredHolder<ParticleType<?>, SimpleParticleType> LAVA = simple("soul_cast_lava");
-    public static final DeferredHolder<ParticleType<?>, ParticleType<FlameStrikeParticleOptions>> STRIKE =
+    public static final DeferredHolder<ParticleType<?>, ParticleType<FlameStrikeParticleOptions>> FLAME_STRIKE =
             TYPES.register("soul_cast_flame_strike", () -> new ParticleType<FlameStrikeParticleOptions>(false) {
                 @Override
                 public MapCodec<FlameStrikeParticleOptions> codec() {
@@ -94,7 +94,7 @@ public final class SFSParticles {
 
         @Override
         public ParticleType<FlameStrikeParticleOptions> getType() {
-            return STRIKE.get();
+            return FLAME_STRIKE.get();
         }
     }
 }

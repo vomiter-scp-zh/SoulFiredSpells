@@ -3,7 +3,7 @@ package com.vomiter.soulfiredspells.mixin.compat.hazen;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.vomiter.soulfiredspells.common.conversion.SFSFlag;
-import com.vomiter.soulfiredspells.compat.hazen.HazenRegistries;
+import com.vomiter.soulfiredspells.compat.hazen.HazenParticles;
 import net.hazen.hazennstuff.Particle.SlashParticles.Spells.ScorchingSlash.ScorchingSlashOptions;
 import net.hazen.hazennstuff.Spells.Schools.Fire.ScorchingSlashSpell;
 import org.spongepowered.asm.mixin.Mixin;
@@ -16,6 +16,6 @@ public class ScorchingSlashSpellMixin {
     private ScorchingSlashOptions sfs$slash(float x, float y, float z, boolean mirror, boolean vertical, float scale,
                                           Operation<ScorchingSlashOptions> original) {
         var options = original.call(x, y, z, mirror, vertical, scale);
-        return SFSFlag.shouldConvert() ? new HazenRegistries.SoulSlash(options) : options;
+        return SFSFlag.shouldConvert() ? new HazenParticles.SoulSlash(options) : options;
     }
 }
