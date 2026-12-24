@@ -8,7 +8,6 @@ import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
 public final class SFSItems {
-    private static final int CONVERTER_DURABILITY = 256;
     private static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(SoulFiredSpells.MODID);
 
     public static final DeferredItem<Item> EMPTY_SOUL_FLAME_AMBER =
@@ -16,9 +15,9 @@ public final class SFSItems {
     public static final DeferredItem<Item> SOUL_FLAME_AMBER =
             ITEMS.registerSimpleItem("soul_flame_amber");
     public static final DeferredItem<Item> SOUL_FLAME_NECKLACE =
-            ITEMS.registerSimpleItem("soul_flame_necklace", new Item.Properties().durability(CONVERTER_DURABILITY));
+            ITEMS.registerSimpleItem("soul_flame_necklace", new Item.Properties().stacksTo(1));
     public static final DeferredItem<Item> SOUL_FLAME_RING =
-            ITEMS.registerSimpleItem("soul_flame_ring", new Item.Properties().durability(CONVERTER_DURABILITY));
+            ITEMS.registerSimpleItem("soul_flame_ring", new Item.Properties().stacksTo(1));
 
     private SFSItems() {}
 

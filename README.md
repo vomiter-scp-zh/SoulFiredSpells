@@ -6,25 +6,23 @@ This mod adds compatibility between [Iron's Spells 'n Spellbooks](https://www.cu
   - It can be found in burial chests at Ancient Battlegrounds, in a barrel in the Pyromancer Tower, or as a bonus reward from Citadel trial spawners.
   - You may also craft an Empty Soul Flame Amber by surrounding 1 Soul Sand with 8 Magma Cream. Empty Soul Flame Amber can be combined with an item or enchanted book that has **Soul Fire Aspect** or **Soul Flame** (Both are enchantments introduced by Soul Fire'd). 
   - You get the original item back with that enchantment removed. If it was the book's last enchantment, you get a regular book back.
-- The Amber can then be crafted into either a Ring or a Necklace with 4 Gold Nugget.
-- Wear the accessory in corresponding curios slot, and see how your fire spells change. Be careful that the jewelry is not unbreakable.
+- The Amber can then be crafted into either a Ring or a Necklace with 4 Gold Nuggets.
+- Wear the accessory in corresponding curios slot, and see how your fire spells change.
 
 ## Spell Support
 
 | Mod | Spells | Convertible |
 | --- | --- | --- |
-| Iron's Spells 'n Spellbooks | Blaze Storm, Burning Dash, Firebolt, Fire Breath, Flaming Barrage, Flaming Strike, Heat Surge, Magma Bomb, Raise Hell, Scorch, Wall of Fire | Yes; consumes durability |
-| Iron's Spells 'n Spellbooks | Fire Arrow, Fireball | Yes; consumes durability only if `spellGriefing` is enabled |
-| GTBC's Spellbooks | Flames Reborn | Yes; no durability cost |
-| GTBC's Spellbooks | Meteor Storm | Yes; consumes durability only if `spellGriefing` is enabled |
-| Apprentice's Codex | Catch Flame, Combustion Jet, Thermal Process | Yes; consumes durability |
-| Apprentice's Codex | Thermal Slice | Yes; no durability cost |
+| Iron's Spells 'n Spellbooks | Blaze Storm, Burning Dash, Fire Arrow, Fireball, Firebolt, Fire Breath, Flaming Barrage, Flaming Strike, Heat Surge, Magma Bomb, Raise Hell, Scorch, Wall of Fire | Yes |
+| GTBC's Spellbooks | Flames Reborn, Meteor Storm | Yes |
+| Apprentice's Codex | Catch Flame, Combustion Jet, Thermal Process, Thermal Slice | Yes |
 | Any mod | All other spells, including Artisan Smash and Magic Spear | Not convertible |
 
-- These are the default rules. Servers can also disable durability costs or exclude spells from convertible list.
+- Servers can exclude spells from the convertible list. 
+- Converted spells are having configurable damage buff. The default is 1.15; set it to 1.0 for conversion without extra spell damage.
+  - It affects converted fire spell damage and soul fire field damage, not ordinary or soul-fire burning damage.
 - When converted, the fire spells that involves direct or indirect entity ignition changes the ignition type to Soul Fire.
-- Despite the visual conversion, some spells only impact the world differently when `spellGriefing` config of ISS is turned on. Therefore, whether they consume durability of a converter depends on the config setting.
-- Some spells had nothing to do with placing fire block or setting entity on fire, while they do use fire elements in their visual, so they're convertible without cost inherently.
+- Some spells only change visually. Those spells receive no extra damage if they do not produce converted fire spell damage.
 - Some spells are registered under the fire school type but has little usage of actual burning effect, fire block, and fire visual, so they're marked as inconvertible.
 - Soul Fire conversion also works with the Spellbullet addon for Iron's Arms n' Artifices.
 

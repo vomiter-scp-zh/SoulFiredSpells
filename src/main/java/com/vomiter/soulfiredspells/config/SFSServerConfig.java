@@ -7,27 +7,22 @@ import java.util.List;
 
 public final class SFSServerConfig {
     public static final ModConfigSpec SPEC;
-    public static final ModConfigSpec.BooleanValue CONSUME_CONVERTER_DURABILITY;
+    public static final ModConfigSpec.DoubleValue SOUL_FIRE_DAMAGE_MULTIPLIER;
     public static final ModConfigSpec.BooleanValue CONVERT_SOUL_BLOCK;
 
     public static final ModConfigSpec.ConfigValue<List<? extends String>> CONVERTABLE_FIRE_MAGIC_BLACKLIST;
-    public static final ModConfigSpec.ConfigValue<List<? extends String>> CONVERTABLE_FIRE_MAGIC_WITHOUT_DURABILITY_COST_WHITELIST;
 
     static {
         var builder = new ModConfigSpec.Builder();
-        CONSUME_CONVERTER_DURABILITY = builder
-                .comment("Whether converting a fire spell consumes converter durability.")
-                .define("consume_converter_durability", true);
+        SOUL_FIRE_DAMAGE_MULTIPLIER = builder
+                .comment("Damage multiplier for converted fire spells and soul fire fields. Does not affect burning damage.")
+                .defineInRange("soul_fire_damage_multiplier", 1.15D, 0.0D, Double.MAX_VALUE);
         CONVERT_SOUL_BLOCK = builder
                 .comment("Whether sorcery soul fire can convert tagged blocks below it.")
                 .define("convert_soul_block", false);
         CONVERTABLE_FIRE_MAGIC_BLACKLIST = builder
-                .comment("Built-in spell IDs to exclude from soul fire conversion. Takes precedence over the durability whitelist.")
+                .comment("Built-in spell IDs to exclude from soul fire conversion.")
                 .defineListAllowEmpty("convertableFireMagicBlacklist", List.of(),
-                        () -> "irons_spellbooks:firebolt", SFSServerConfig::isSpellId);
-        CONVERTABLE_FIRE_MAGIC_WITHOUT_DURABILITY_COST_WHITELIST = builder
-                .comment("Additional eligible spells that can convert without consuming durability. Does not enable conversion.")
-                .defineListAllowEmpty("convertableFireMagicWithoutDurabilityCostWhitelist", List.of(),
                         () -> "irons_spellbooks:firebolt", SFSServerConfig::isSpellId);
         SPEC = builder.build();
     }

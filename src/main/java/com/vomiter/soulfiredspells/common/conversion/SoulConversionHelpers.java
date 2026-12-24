@@ -2,15 +2,19 @@ package com.vomiter.soulfiredspells.common.conversion;
 
 import com.vomiter.soulfiredspells.SoulFiredSpells;
 import com.vomiter.soulfiredspells.common.entity.IEntityInheritor;
+import com.vomiter.soulfiredspells.common.entity.SoulFireField;
 import com.vomiter.soulfiredspells.config.SFSServerConfig;
 import com.vomiter.soulfiredspells.registry.SFSEntities;
 import com.vomiter.soulfiredspells.registry.SFSParticles;
 import com.vomiter.soulfiredspells.registry.SFSRegistries;
 import io.redspace.ironsspellbooks.api.magic.MagicData;
+import io.redspace.ironsspellbooks.api.registry.SchoolRegistry;
 import io.redspace.ironsspellbooks.api.spells.AbstractSpell;
 import io.redspace.ironsspellbooks.api.util.Utils;
-import io.redspace.ironsspellbooks.config.ServerConfigs;
+import io.redspace.ironsspellbooks.damage.ISSDamageTypes;
+import io.redspace.ironsspellbooks.damage.SpellDamageSource;
 import io.redspace.ironsspellbooks.player.SpinAttackType;
+import it.crystalnest.prometheus.api.FireManager;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
@@ -21,8 +25,8 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.entity.player.Player;
 import net.neoforged.neoforge.event.entity.EntityLeaveLevelEvent;
+import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 import top.theillusivec4.curios.api.CuriosApi;
 import top.theillusivec4.curios.api.SlotResult;
 import top.theillusivec4.curios.api.event.CurioChangeEvent;
@@ -54,15 +58,6 @@ public final class SoulConversionHelpers {
             "apprenticecodex:thermal_slice",
             "gametechbcs_spellbooks:meteor_storm"
     );
-    private static final Set<String> CONVERTABLE_FIRE_MAGIC_WITHOUT_DURABILITY_COST = Set.of(
-            "apprenticecodex:thermal_slice",
-            "gametechbcs_spellbooks:flames_reborn"
-    );
-    private static final Set<String> GRIEFING_DEPENDENT_DURABILITY_COST = Set.of(
-            "irons_spellbooks:fireball",
-            "irons_spellbooks:fire_arrow",
-            "gametechbcs_spellbooks:meteor_storm"
-    );
 
     public static final TagKey<Item> SOUL_FLAME_CONVERTER = TagKey.create(
             Registries.ITEM, ResourceLocation.fromNamespaceAndPath(SoulFiredSpells.MODID, "soul_flame_converter")
@@ -92,20 +87,17 @@ public final class SoulConversionHelpers {
                 && !SFSServerConfig.CONVERTABLE_FIRE_MAGIC_BLACKLIST.get().contains(id);
     }
 
-    private static boolean convertsWithoutDurabilityCost(String spellId) {
-        return CONVERTABLE_FIRE_MAGIC_WITHOUT_DURABILITY_COST.contains(spellId)
-                || SFSServerConfig.CONVERTABLE_FIRE_MAGIC_WITHOUT_DURABILITY_COST_WHITELIST.get().contains(spellId)
-                || (GRIEFING_DEPENDENT_DURABILITY_COST.contains(spellId) && !ServerConfigs.SPELL_GREIFING.get());
-    }
-
-    public static void consumeConverterDurability(ServerLevel level, LivingEntity caster, SlotResult converter, AbstractSpell spell) {
-        if (!SFSServerConfig.CONSUME_CONVERTER_DURABILITY.get()
-                || convertsWithoutDurabilityCost(spell.getSpellResource().toString())
-                || (caster instanceof Player player && player.hasInfiniteMaterials())) {
-            return;
+    public static void onSoulSpellDamage(LivingIncomingDamageEvent event) {
+        var source = event.getSource();
+        boolean soulSpell = source instanceof SpellDamageSource spellDamage
+                && spellDamage.spell().getSchoolType() == SchoolRegistry.FIRE.get()
+                && spellDamage instanceof ISpellDamageTypeWithFireType fireType
+                && FireManager.SOUL_FIRE_TYPE.equals(fireType.sfs$getFireType());
+        boolean soulField = source.is(ISSDamageTypes.FIRE_FIELD)
+                && source.getDirectEntity() instanceof SoulFireField;
+        if (soulSpell || soulField) {
+            event.setAmount((float) (event.getAmount() * SFSServerConfig.SOUL_FIRE_DAMAGE_MULTIPLIER.get()));
         }
-        converter.stack().hurtAndBreak(1, level, caster,
-                item -> CuriosApi.broadcastCurioBreakEvent(converter.slotContext()));
     }
 
     /** Finds the first equipped converter, in Curios' native search order. */

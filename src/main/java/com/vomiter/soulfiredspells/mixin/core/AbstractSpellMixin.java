@@ -9,9 +9,6 @@ import io.redspace.ironsspellbooks.api.spells.CastSource;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.level.Level;
 import org.spongepowered.asm.mixin.Mixin;
-import org.spongepowered.asm.mixin.injection.At;
-import org.spongepowered.asm.mixin.injection.Inject;
-import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(AbstractSpell.class)
 public class AbstractSpellMixin {
@@ -22,15 +19,6 @@ public class AbstractSpellMixin {
                 && SoulConversionHelpers.findSoulFlameConverter(serverPlayer).isPresent();
         try(var ignore = SFSFlag.enter(soulConversion)){
             original.call(world, spellLevel, serverPlayer, castSource, triggerCooldown);
-        }
-    }
-
-    @Inject(method = "castSpell", at = @At(value = "INVOKE", target = "Lio/redspace/ironsspellbooks/api/spells/AbstractSpell;onCast(Lnet/minecraft/world/level/Level;ILnet/minecraft/world/entity/LivingEntity;Lio/redspace/ironsspellbooks/api/spells/CastSource;Lio/redspace/ironsspellbooks/api/magic/MagicData;)V", shift = At.Shift.AFTER))
-    private void sfs$consumeConverterDurability(Level world, int spellLevel, ServerPlayer serverPlayer, CastSource castSource, boolean triggerCooldown, CallbackInfo ci){
-        if (SFSFlag.shouldConvert()) {
-            SoulConversionHelpers.findSoulFlameConverter(serverPlayer).ifPresent(
-                    slotResult -> SoulConversionHelpers.consumeConverterDurability(serverPlayer.serverLevel(), serverPlayer, slotResult, (AbstractSpell) (Object) this)
-            );
         }
     }
 }

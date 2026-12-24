@@ -21,12 +21,10 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Slice;
-import top.theillusivec4.curios.api.SlotResult;
 
 import java.util.Collections;
 import java.util.Iterator;
 import java.util.Map;
-import java.util.Optional;
 import java.util.Set;
 import java.util.WeakHashMap;
 import java.util.concurrent.CopyOnWriteArrayList;
@@ -138,24 +136,17 @@ public class ActiveSpellEntityManagerMixin {
             ServerLevel level, Entity entity, Operation<Boolean> original, Object burst,
             AbstractSpell spell, LocalBooleanRef converted) {
         LivingEntity caster = ((Projectile) entity).getOwner() instanceof LivingEntity living ? living : null;
-        Optional<SlotResult> converter = sfs$queuedConverter(level, CONVERTED_QUE_OBJ.contains(burst), caster, spell);
-        converted.set(converter.isPresent());
-        boolean added;
+        converted.set(sfs$canConvertQueued(level, CONVERTED_QUE_OBJ.contains(burst), caster, spell));
         try (var ignored = SFSFlag.enter(converted.get())) {
-            added = original.call(level, entity);
+            return original.call(level, entity);
         }
-        if (added) {
-            converter.ifPresent(slot -> SoulConversionHelpers.consumeConverterDurability(level, caster, slot, spell));
-        }
-        return added;
     }
 
     @Unique
-    private static Optional<SlotResult> sfs$queuedConverter(ServerLevel level, boolean marked, LivingEntity caster, AbstractSpell spell) {
+    private static boolean sfs$canConvertQueued(ServerLevel level, boolean marked, LivingEntity caster, AbstractSpell spell) {
         return marked && caster != null && caster.isAlive() && caster.level() == level
                 && SoulConversionHelpers.canConvertFireMagic(spell)
-                ? SoulConversionHelpers.findSoulFlameConverter(caster)
-                : Optional.empty();
+                && SoulConversionHelpers.findSoulFlameConverter(caster).isPresent();
     }
 
     @WrapOperation(method = "queueMeteorStormZone(Lnet/minecraft/server/level/ServerLevel;"
@@ -204,7 +195,7 @@ public class ActiveSpellEntityManagerMixin {
             double offsetX, double offsetY, double offsetZ, double speed, Operation<Integer> original,
             @Local(name = "mz") ActiveSpellEntityManager.MeteorStormZone zone) {
         var cast = SFS_METEOR_CASTS.get(zone);
-        boolean convert = cast != null && sfs$queuedConverter(level, true, cast.getKey(), cast.getValue()).isPresent();
+        boolean convert = cast != null && sfs$canConvertQueued(level, true, cast.getKey(), cast.getValue());
         return original.call(level, convert ? SFSParticles.convert(type) : type,
                 x, y, z, count, offsetX, offsetY, offsetZ, speed);
     }
@@ -224,12 +215,7 @@ public class ActiveSpellEntityManagerMixin {
             @Local(name = "m") int meteorIndex, @Share("sfsMeteorWave") LocalBooleanRef converted) {
         if (meteorIndex == 0) {
             var cast = SFS_METEOR_CASTS.get(zone);
-            var converter = cast == null ? Optional.<SlotResult>empty()
-                    : sfs$queuedConverter(level, true, cast.getKey(), cast.getValue());
-            converted.set(converter.isPresent());
-            if (converter.isPresent()) {
-                SoulConversionHelpers.consumeConverterDurability(level, cast.getKey(), converter.get(), cast.getValue());
-            }
+            converted.set(cast != null && sfs$canConvertQueued(level, true, cast.getKey(), cast.getValue()));
         }
         try (var ignored = SFSFlag.enter(converted.get())) {
             return original.call(level, entity);

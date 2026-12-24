@@ -19,8 +19,5 @@ public class MeteorStormEffectMixin {
         try(var ignore = SFSFlag.enter(canConvert && converterSlot.isPresent())) {
             original.call(serverLevel, meteorStormEntity, amplifier);
         }
-        if (canConvert && converterSlot.isPresent()){
-            SoulConversionHelpers.consumeConverterDurability(serverLevel, meteorStormEntity, converterSlot.get(), GSSpells.METEOR_STORM_SPELL.get());
-        }
     }
 }

@@ -24,6 +24,7 @@ public final class SoulFiredSpells {
         SFSRegistries.register(modBus);
         modBus.addListener(SFSData::gather);
         NeoForge.EVENT_BUS.addListener(SoulConversionHelpers::onChangeCurios);
+        NeoForge.EVENT_BUS.addListener(SoulConversionHelpers::onSoulSpellDamage);
         NeoForge.EVENT_BUS.addListener(SoulConversionHelpers::onEntityLeaveLevel);
     }
 }

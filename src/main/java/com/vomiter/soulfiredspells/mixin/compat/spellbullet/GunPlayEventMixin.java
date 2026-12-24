@@ -39,11 +39,9 @@ public class GunPlayEventMixin {
         if (projectile) return;
         if (spell != null && spell.hasSpell()
                 && SoulConversionHelpers.canConvertFireMagic(spell.getSpell())
-                && event.getEntity().level() instanceof ServerLevel serverLevel){
-            SoulConversionHelpers.findSoulFlameConverter(event.getEntity()).ifPresent(slotResult -> {
-                SoulConversionHelpers.consumeConverterDurability(serverLevel, event.getEntity(), slotResult, spell.getSpell());
-                profile.components().set(CONVERTED_TO_SOUL, true);
-            });
+                && event.getEntity().level() instanceof ServerLevel
+                && SoulConversionHelpers.findSoulFlameConverter(event.getEntity()).isPresent()){
+            profile.components().set(CONVERTED_TO_SOUL, true);
         }
     }
 
