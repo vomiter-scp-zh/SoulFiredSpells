@@ -21,10 +21,10 @@ This mod adds compatibility between [Iron's Spells 'n Spellbooks](https://www.cu
 | Any mod | All other spells, including Artisan Smash and Magic Spear | Not convertible |
 
 - Servers can exclude spells from the convertible list. 
-- Converted spells are having configurable damage buff. The default is 1.15; set it to 1.0 for conversion without extra spell damage.
-  - It affects converted fire spell damage and soul fire field damage, not ordinary or soul-fire burning damage.
 - When converted, the fire spells that involves direct or indirect entity ignition changes the ignition type to Soul Fire.
-- Some spells only change visually. Those spells receive no extra damage if they do not produce converted fire spell damage.
+- Converted spells are having configurable damage buff. The default is 1.15; set it to 1.0 if you want conversion without extra spell damage.
+  - It only affects the damage directly caused by the spell. Soul fire burning damage is still governed by Soul Fire'd.
+  - Spells inflicting no damage only change visually.
 - Some spells are registered under the fire school type but has little usage of actual burning effect, fire block, and fire visual, so they're marked as inconvertible.
 - Soul Fire conversion also works with the Spellbullet addon for Iron's Arms n' Artifices.
 
