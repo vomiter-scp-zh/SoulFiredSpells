@@ -3,6 +3,7 @@ package com.vomiter.soulfiredspells.data;
 import com.vomiter.soulfiredspells.common.recipe.SoulFlameExtractionRecipe;
 import com.vomiter.soulfiredspells.registry.SFSItems;
 import com.vomiter.soulfiredspells.registry.SFSRecipeSerializers;
+import io.redspace.ironsspellbooks.registries.ItemRegistry;
 import net.minecraft.advancements.AdvancementRequirements;
 import net.minecraft.advancements.AdvancementRewards;
 import net.minecraft.advancements.critereon.RecipeUnlockedTrigger;
@@ -29,15 +30,15 @@ final class SFSRecipes extends RecipeProvider {
     @Override
     protected void buildRecipes(RecipeOutput output) {
         var amber = SFSItems.SOUL_FLAME_AMBER.get();
-        var jewelry = Map.of('a', Ingredient.of(amber), 'n', Ingredient.of(Items.GOLD_NUGGET));
+        var jewelry = Map.of('a', Ingredient.of(amber), 'n', Ingredient.of(Items.GOLD_NUGGET), 'm', Ingredient.of(ItemRegistry.MITHRIL_SCRAP.get()));
         shaped(output, SFSItems.EMPTY_SOUL_FLAME_AMBER, CraftingBookCategory.MISC,
                 Items.MAGMA_CREAM, "has_magma_cream",
                 Map.of('M', Ingredient.of(Items.MAGMA_CREAM), 'S', Ingredient.of(Items.SOUL_SAND)),
                 "MMM", "MSM", "MMM");
         shaped(output, SFSItems.SOUL_FLAME_NECKLACE, CraftingBookCategory.EQUIPMENT,
-                amber, "has_soul_flame_amber", jewelry, "n n", "n n", " a ");
+                amber, "has_soul_flame_amber", jewelry, "n n", "nmn", " a ");
         shaped(output, SFSItems.SOUL_FLAME_RING, CraftingBookCategory.EQUIPMENT,
-                amber, "has_soul_flame_amber", jewelry, "an ", "n n", " n ");
+                amber, "has_soul_flame_amber", jewelry, "an ", "nmn", " n ");
 
         output.accept(SFSRecipeSerializers.SOUL_FLAME_EXTRACTION.getId(),
                 new SoulFlameExtractionRecipe(CraftingBookCategory.MISC), null);
@@ -47,7 +48,6 @@ final class SFSRecipes extends RecipeProvider {
                                Item unlockItem, String criterion, Map<Character, Ingredient> keys, String... pattern) {
         var id = result.getId();
         var recipe = new ShapedRecipe("", category, ShapedRecipePattern.of(keys, pattern), result.toStack());
-        // Preserve the old advancement IDs, including recipes/equipment for both curios.
         var advancement = output.advancement()
                 .addCriterion(criterion, has(unlockItem))
                 .addCriterion("has_the_recipe", RecipeUnlockedTrigger.unlocked(id))

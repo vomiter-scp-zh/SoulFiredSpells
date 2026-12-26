@@ -5,13 +5,16 @@
     "a": {
       "item": "soulfiredspells:soul_flame_amber"
     },
+    "m": {
+      "item": "irons_spellbooks:mithril_scrap"
+    },
     "n": {
       "item": "minecraft:gold_nugget"
     }
   },
   "pattern": [
     "an ",
-    "n n",
+    "nmn",
     " n "
   ],
   "result": {
