@@ -16,11 +16,9 @@ import net.minecraft.world.item.crafting.CustomRecipe;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
-import net.minecraft.world.item.enchantment.EnchantmentInstance;
 import net.minecraft.world.level.Level;
 import net.minecraftforge.registries.ForgeRegistries;
 
-import java.util.Map;
 import java.util.Objects;
 
 public final class SoulFlameExtractionRecipe extends CustomRecipe {
@@ -59,32 +57,23 @@ public final class SoulFlameExtractionRecipe extends CustomRecipe {
 
         ItemStack remainder = input.getItem(source.slot()).copyWithCount(1);
         var enchantments = EnchantmentHelper.getEnchantments(remainder);
-        enchantments.remove(ForgeRegistries.ENCHANTMENTS.getValue(SOUL_FLAME.location()));
-        enchantments.remove(ForgeRegistries.ENCHANTMENTS.getValue(SOUL_FLAME.location()));
-        var remainderTag = remainder.getTag();
-        remainderTag.remove(ItemStack.TAG_ENCH);
-        remainder.setTag(remainderTag);
-        if (remainder.getItem() instanceof EnchantedBookItem){
-            if (enchantments.isEmpty()){
-                remainder = new ItemStack(Items.BOOK);
-                if (!remainderTag.isEmpty()){
-                    remainder.getOrCreateTag();
-                    remainder.setTag(remainderTag);
-                }
-            } else for (Map.Entry<Enchantment, Integer> enchantmentIntegerEntry : enchantments.entrySet()) {
-                EnchantedBookItem.addEnchantment(remainder, new EnchantmentInstance(enchantmentIntegerEntry.getKey(), enchantmentIntegerEntry.getValue()));
-            }
-        } else {
-            for (Map.Entry<Enchantment, Integer> enchantmentIntegerEntry : enchantments.entrySet()) {
-                remainder.enchant(enchantmentIntegerEntry.getKey(), enchantmentIntegerEntry.getValue());
+        enchantments.remove(ForgeRegistries.ENCHANTMENTS.getValue(source.enchantment().location()));
+        if (remainder.getItem() instanceof EnchantedBookItem) {
+            remainder.removeTagKey(EnchantedBookItem.TAG_STORED_ENCHANTMENTS);
+            remainder.removeTagKey(ItemStack.TAG_ENCH);
+            if (enchantments.isEmpty()) {
+                ItemStack book = new ItemStack(Items.BOOK);
+                book.setTag(remainder.getTag());
+                remainder = book;
             }
         }
+        EnchantmentHelper.setEnchantments(enchantments, remainder);
         result.set(source.slot(), remainder);
         return result;
     }
 
     private static Source findSource(CraftingContainer input) {
-        if (input.getContainerSize() != 2) {
+        if (input.getItems().stream().filter(stack -> !stack.isEmpty()).count() != 2) {
             return null;
         }
 
