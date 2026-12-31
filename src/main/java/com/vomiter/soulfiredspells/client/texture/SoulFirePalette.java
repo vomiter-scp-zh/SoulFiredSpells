@@ -1,6 +1,7 @@
 package com.vomiter.soulfiredspells.client.texture;
 
 import com.mojang.blaze3d.platform.NativeImage;
+import net.minecraft.util.Mth;
 
 /** Vanilla 1.21.1 fire -> soul fire pixel conversion + #622223 -> #0D094D. */
 public final class SoulFirePalette {
@@ -38,6 +39,6 @@ public final class SoulFirePalette {
     }
 
     private static int channel(double value) {
-        return (int) Math.clamp(Math.round(value), 0, 255);
+        return (int) Mth.clamp(Math.round(value), 0, 255);
     }
 }

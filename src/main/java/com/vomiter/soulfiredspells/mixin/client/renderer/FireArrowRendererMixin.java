@@ -9,7 +9,7 @@ import net.minecraft.resources.ResourceLocation;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 
-@Mixin(FireArrowRenderer.class)
+@Mixin(value = FireArrowRenderer.class, remap = false)
 public class FireArrowRendererMixin {
     @WrapOperation(
             method = "renderModel",

@@ -2,7 +2,7 @@ package com.vomiter.soulfiredspells.data;
 
 import com.vomiter.soulfiredspells.SoulFiredSpells;
 import net.minecraft.data.PackOutput;
-import net.neoforged.neoforge.common.data.LanguageProvider;
+import net.minecraftforge.common.data.LanguageProvider;
 
 final class SFSLanguage extends LanguageProvider {
     private final boolean traditionalChinese;

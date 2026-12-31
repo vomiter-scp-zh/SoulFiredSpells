@@ -5,9 +5,9 @@ import com.vomiter.soulfiredspells.registry.SFSBlocks;
 import com.vomiter.soulfiredspells.registry.SFSItems;
 import net.minecraft.data.PackOutput;
 import net.minecraft.resources.ResourceLocation;
-import net.neoforged.neoforge.client.model.generators.BlockStateProvider;
-import net.neoforged.neoforge.client.model.generators.ModelFile;
-import net.neoforged.neoforge.common.data.ExistingFileHelper;
+import net.minecraftforge.client.model.generators.BlockStateProvider;
+import net.minecraftforge.client.model.generators.ModelFile;
+import net.minecraftforge.common.data.ExistingFileHelper;
 
 final class SFSModels extends BlockStateProvider {
     SFSModels(PackOutput output, ExistingFileHelper files) {
@@ -41,7 +41,7 @@ final class SFSModels extends BlockStateProvider {
 
     private ModelFile fireModel(String variant) {
         String name = "soul_fire_" + variant;
-        return models().withExistingParent(name, ResourceLocation.withDefaultNamespace("block/" + name))
-                .renderType(ResourceLocation.withDefaultNamespace("cutout"));
+        return models().withExistingParent(name, new ResourceLocation("minecraft", "block/" + name))
+                .renderType(new ResourceLocation("minecraft", "cutout"));
     }
 }

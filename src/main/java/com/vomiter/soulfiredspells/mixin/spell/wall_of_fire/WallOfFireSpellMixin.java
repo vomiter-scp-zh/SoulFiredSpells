@@ -12,7 +12,7 @@ import io.redspace.ironsspellbooks.spells.fire.WallOfFireSpell;
 import net.minecraft.server.level.ServerPlayer;
 import org.spongepowered.asm.mixin.Mixin;
 
-@Mixin(WallOfFireSpell.class)
+@Mixin(value = WallOfFireSpell.class, remap = false)
 public class WallOfFireSpellMixin {
     @WrapMethod(method = "onRecastFinished")
     private void sfs$finishRecast(ServerPlayer player, RecastInstance recast,

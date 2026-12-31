@@ -5,7 +5,9 @@
       "conditions": {
         "items": [
           {
-            "items": "soulfiredspells:soul_flame_amber"
+            "items": [
+              "soulfiredspells:soul_flame_amber"
+            ]
           }
         ]
       },

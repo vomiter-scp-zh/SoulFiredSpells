@@ -14,8 +14,8 @@ import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
-import net.neoforged.neoforge.common.data.BlockTagsProvider;
-import net.neoforged.neoforge.common.data.ExistingFileHelper;
+import net.minecraftforge.common.data.BlockTagsProvider;
+import net.minecraftforge.common.data.ExistingFileHelper;
 
 import java.util.concurrent.CompletableFuture;
 
@@ -45,9 +45,9 @@ final class SFSTags {
         protected void addTags(HolderLookup.Provider lookup) {
             tag(SoulConversionHelpers.SOUL_FLAME_CONVERTER)
                     .add(SFSItems.SOUL_FLAME_NECKLACE.get(), SFSItems.SOUL_FLAME_RING.get());
-            tag(TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("curios", "necklace")))
+            tag(TagKey.create(Registries.ITEM, new ResourceLocation("curios", "necklace")))
                     .add(SFSItems.SOUL_FLAME_NECKLACE.get());
-            tag(TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("curios", "ring")))
+            tag(TagKey.create(Registries.ITEM, new ResourceLocation("curios", "ring")))
                     .add(SFSItems.SOUL_FLAME_RING.get());
         }
     }

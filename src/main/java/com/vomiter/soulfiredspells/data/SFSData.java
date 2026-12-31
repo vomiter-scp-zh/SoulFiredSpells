@@ -2,7 +2,7 @@ package com.vomiter.soulfiredspells.data;
 
 import com.vomiter.soulfiredspells.SoulFiredSpells;
 import net.minecraft.resources.ResourceLocation;
-import net.neoforged.neoforge.data.event.GatherDataEvent;
+import net.minecraftforge.data.event.GatherDataEvent;
 
 public final class SFSData {
     private SFSData() {}
@@ -14,9 +14,9 @@ public final class SFSData {
         var existingFiles = event.getExistingFileHelper();
 
         if (event.includeServer()) {
-            generator.addProvider(true, new SFSRecipes(output, lookup));
-            generator.addProvider(true, new SFSLoot.AmberTable(output, lookup));
-            generator.addProvider(true, new SFSLoot.AmberModifiers(output, lookup));
+            generator.addProvider(true, new SFSRecipes(output));
+            generator.addProvider(true, new SFSLoot.AmberTable(output));
+            generator.addProvider(true, new SFSLoot.AmberModifiers(output));
 
             var blocks = new SFSTags.BlockProvider(output, lookup, existingFiles);
             generator.addProvider(true, blocks);
@@ -32,6 +32,6 @@ public final class SFSData {
     }
 
     static ResourceLocation id(String path) {
-        return ResourceLocation.fromNamespaceAndPath(SoulFiredSpells.MODID, path);
+        return new ResourceLocation(SoulFiredSpells.MODID, path);
     }
 }

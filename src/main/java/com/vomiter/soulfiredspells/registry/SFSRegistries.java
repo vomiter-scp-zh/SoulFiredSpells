@@ -38,6 +38,7 @@ public final class SFSRegistries {
         SFSRecipeSerializers.register(bus);
         SFSEntities.register(bus);
         SFSParticles.register(bus);
+        SFSLootModifiers.register(bus);
         bus.addListener(SFSNetwork::register);
     }
 

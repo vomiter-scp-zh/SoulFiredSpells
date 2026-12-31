@@ -9,7 +9,7 @@ import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.world.level.Level;
 import org.spongepowered.asm.mixin.Mixin;
 
-@Mixin(MagicManager.class)
+@Mixin(value = MagicManager.class, remap = false)
 public class MagicManagerMixin {
     //This is helper method for send particles from serve to client.
     //For client-only particles, check ClientLevelMixin

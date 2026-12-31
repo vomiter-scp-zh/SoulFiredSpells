@@ -10,7 +10,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.level.Level;
 import org.spongepowered.asm.mixin.Mixin;
 
-@Mixin(AbstractSpell.class)
+@Mixin(value = AbstractSpell.class, remap = false)
 public class AbstractSpellMixin {
     @WrapMethod(method = "castSpell")
     private void sfs$castSpell(Level world, int spellLevel, ServerPlayer serverPlayer, CastSource castSource, boolean triggerCooldown, Operation<Void> original){

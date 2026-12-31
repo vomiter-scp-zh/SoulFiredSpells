@@ -10,7 +10,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.resources.ResourceLocation;
 import org.spongepowered.asm.mixin.Mixin;
 
-@Mixin(AbstractSpell.class)
+@Mixin(value = AbstractSpell.class, remap = false)
 public abstract class AbstractSpellClientMixin {
     @WrapMethod(method = "getSpellIconResource")
     private ResourceLocation sfs$getSpellIconResource(Operation<ResourceLocation> original){

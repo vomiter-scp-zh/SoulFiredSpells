@@ -4,7 +4,7 @@ import com.vomiter.soulfiredspells.registry.SFSParticles;
 import io.redspace.ironsspellbooks.particle.*;
 import net.minecraft.client.particle.FlameParticle;
 import net.minecraft.client.particle.LavaParticle;
-import net.neoforged.neoforge.client.event.RegisterParticleProvidersEvent;
+import net.minecraftforge.client.event.RegisterParticleProvidersEvent;
 
 public class SFSParticleProviders {
     public static void providers(RegisterParticleProvidersEvent event) {

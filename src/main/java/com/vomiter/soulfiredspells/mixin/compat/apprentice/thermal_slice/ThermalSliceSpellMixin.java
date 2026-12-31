@@ -13,7 +13,7 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
-@Mixin(ThermalSlice.class)
+@Mixin(value = ThermalSlice.class, remap = false)
 public abstract class ThermalSliceSpellMixin {
     @Inject(method = "onInitialCastWithWeapon(Lnet/minecraft/world/level/Level;ILnet/minecraft/world/entity/LivingEntity;Lio/redspace/ironsspellbooks/api/magic/MagicData;Ljp/aquafactory/apprenticecodex/spell/thermalslice/ThermalSliceKatanaEntity;)V",
             at = @At("HEAD"), remap = false)

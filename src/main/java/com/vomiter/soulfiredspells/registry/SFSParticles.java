@@ -82,7 +82,7 @@ public final class SFSParticles {
             return new BlastwaveParticleOptions(mapColor(blast.getColor()), blast.getScale());
         }
         if (options == ParticleHelper.FIERY_SPARKS && options instanceof SparkParticleOptions spark) {
-            return new SparkParticleOptions(mapColor(spark.color));
+            return new SparkParticleOptions(mapColor(spark.getColor()));
         }
         if (options instanceof SimpleParticleType type && convertSimpleType(type) instanceof SimpleParticleType converted) {
             return converted;

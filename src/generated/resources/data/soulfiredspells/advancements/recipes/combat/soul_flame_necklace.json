@@ -1,11 +1,13 @@
 {
   "parent": "minecraft:recipes/root",
   "criteria": {
-    "has_magma_cream": {
+    "has_soul_flame_amber": {
       "conditions": {
         "items": [
           {
-            "items": "minecraft:magma_cream"
+            "items": [
+              "soulfiredspells:soul_flame_amber"
+            ]
           }
         ]
       },
@@ -13,20 +15,20 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "soulfiredspells:empty_soul_flame_amber"
+        "recipe": "soulfiredspells:soul_flame_necklace"
       },
       "trigger": "minecraft:recipe_unlocked"
     }
   },
   "requirements": [
     [
-      "has_magma_cream",
+      "has_soul_flame_amber",
       "has_the_recipe"
     ]
   ],
   "rewards": {
     "recipes": [
-      "soulfiredspells:empty_soul_flame_amber"
+      "soulfiredspells:soul_flame_necklace"
     ]
   }
 }

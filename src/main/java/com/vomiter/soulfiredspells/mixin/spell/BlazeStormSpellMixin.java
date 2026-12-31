@@ -10,7 +10,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.Level;
 import org.spongepowered.asm.mixin.Mixin;
 
-@Mixin(BlazeStormSpell.class)
+@Mixin(value = BlazeStormSpell.class, remap = false)
 public class BlazeStormSpellMixin {
     @WrapMethod(method = "shootBlazeFireball")
     private void sfs$shootBlazeFireball(Level world, int spellLevel, LivingEntity entity, Operation<Void> original){

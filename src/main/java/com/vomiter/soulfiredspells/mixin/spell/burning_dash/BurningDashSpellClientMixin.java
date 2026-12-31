@@ -10,7 +10,7 @@ import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.world.entity.LivingEntity;
 import org.spongepowered.asm.mixin.Mixin;
 
-@Mixin(BurningDashSpell.class)
+@Mixin(value = BurningDashSpell.class, remap = false)
 public class BurningDashSpellClientMixin {
     @WrapMethod(method = "ambientParticles")
     private static void sfs$particle(ClientLevel level, LivingEntity entity, Operation<Void> original){

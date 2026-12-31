@@ -9,7 +9,7 @@ import io.redspace.ironsspellbooks.spells.fire.FireBreathSpell;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 
-@Mixin(FireBreathSpell.class)
+@Mixin(value = FireBreathSpell.class, remap = false)
 public class FireBreathSpellMixin {
     @WrapOperation(method = "onCast", at = @At(value = "INVOKE", target = "Lio/redspace/ironsspellbooks/api/magic/MagicData;setAdditionalCastData(Lio/redspace/ironsspellbooks/api/spells/ICastData;)V"))
     private void sfs$onCast(MagicData instance, ICastData newCastData, Operation<Void> original){

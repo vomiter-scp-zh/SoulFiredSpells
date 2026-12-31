@@ -10,7 +10,7 @@ import io.redspace.ironsspellbooks.spells.fire.RaiseHellSpell;
 import net.minecraft.world.entity.LivingEntity;
 import org.spongepowered.asm.mixin.Mixin;
 
-@Mixin(RaiseHellSpell.class)
+@Mixin(value = RaiseHellSpell.class, remap = false)
 public class RaiseHellSpellMixin {
     @WrapMethod(method = "ambientParticles")
     private static void sfs$ambientParticles(LivingEntity entity, SyncedSpellData spellData,

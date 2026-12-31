@@ -114,6 +114,7 @@ public final class SoulConversionHelpers {
     /** Finds the first equipped converter that also passes the caller's stack filter. */
     public static Optional<SlotResult> findSoulFlameConverter(LivingEntity entity, Predicate<ItemStack> filter) {
         return CuriosApi.getCuriosInventory(entity)
+                .resolve()
                 .flatMap(inventory -> inventory.findFirstCurio(stack -> stack.is(SOUL_FLAME_CONVERTER) && filter.test(stack)));
     }
 

@@ -1,8 +1,8 @@
 {
-  "type": "neoforge:add_table",
+  "type": "soulfiredspells:add_table",
   "conditions": [
     {
-      "condition": "neoforge:loot_table_id",
+      "condition": "forge:loot_table_id",
       "loot_table_id": "irons_spellbooks:chests/battleground/burial_loot"
     },
     {

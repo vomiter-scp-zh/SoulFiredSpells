@@ -21,12 +21,12 @@ public class SorcerySoulFire extends SoulFireBlock {
     }
 
     @Override
-    protected boolean canSurvive(@NotNull BlockState state, @NotNull LevelReader level, @NotNull BlockPos pos) {
+    public boolean canSurvive(@NotNull BlockState state, @NotNull LevelReader level, @NotNull BlockPos pos) {
         return true;
     }
 
     @Override
-    protected void randomTick(@NotNull BlockState state, @NotNull ServerLevel level, @NotNull BlockPos pos, @NotNull RandomSource random) {
+    public void randomTick(@NotNull BlockState state, @NotNull ServerLevel level, @NotNull BlockPos pos, @NotNull RandomSource random) {
         BlockState soulFire = Blocks.SOUL_FIRE.defaultBlockState();
         if (soulFire.canSurvive(level, pos)) {
             level.setBlockAndUpdate(pos, soulFire);

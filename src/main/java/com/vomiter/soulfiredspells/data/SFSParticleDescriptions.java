@@ -26,8 +26,8 @@ public final class SFSParticleDescriptions implements DataProvider {
                 SFSParticles.EMBERS.getId(), frames("dragon_fire_", 4, 8),
                 SFSParticles.FIERY_SMOKE.getId(), frames("fiery_smoke_", 0, 9),
                 SFSParticles.FLAME_STRIKE.getId(), frames("flame_strike_", 1, 4),
-                SFSParticles.FLAME.getId(), List.of(ResourceLocation.withDefaultNamespace("particle/flame")),
-                SFSParticles.LAVA.getId(), List.of(ResourceLocation.withDefaultNamespace("particle/lava"))
+                SFSParticles.FLAME.getId(), List.of(new ResourceLocation("minecraft", "particle/flame")),
+                SFSParticles.LAVA.getId(), List.of(new ResourceLocation("minecraft", "particle/lava"))
         ));
     }
 
@@ -47,7 +47,7 @@ public final class SFSParticleDescriptions implements DataProvider {
 
     private static List<ResourceLocation> frames(String prefix, int first, int last) {
         return IntStream.rangeClosed(first, last)
-                .mapToObj(i -> ResourceLocation.fromNamespaceAndPath("irons_spellbooks", "particle/" + prefix + i))
+                .mapToObj(i -> new ResourceLocation("irons_spellbooks", "particle/" + prefix + i))
                 .toList();
     }
 

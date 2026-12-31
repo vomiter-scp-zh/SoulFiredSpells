@@ -6,6 +6,7 @@ import com.vomiter.soulfiredspells.SoulFiredSpells;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.texture.SimpleTexture;
 import net.minecraft.client.renderer.texture.SpriteContents;
+import net.minecraft.client.renderer.texture.SpriteLoader;
 import net.minecraft.client.renderer.texture.TextureManager;
 import net.minecraft.client.renderer.texture.atlas.SpriteResourceLoader;
 import net.minecraft.resources.ResourceLocation;
@@ -87,10 +88,32 @@ public final class SoulFireTextures {
             ResourceManager resourceManager, List<String> spriteIds) {
         return spriteIds.stream().map(ResourceLocation::parse).map(
                 id -> (Function<SpriteResourceLoader, SpriteContents>)
-                        spriteLoader -> spriteRecolor(resourceManager, spriteLoader, id))
+                        spriteLoader -> spriteRecolor(resourceManager, id))
                 .toList();
     }
 
+    public static SpriteContents spriteRecolor(
+            ResourceManager resourceManager,
+            ResourceLocation originalSpriteId
+    ) {
+        ResourceLocation textureFile = ResourceLocation.fromNamespaceAndPath(
+                originalSpriteId.getNamespace(),
+                "textures/" + originalSpriteId.getPath() + ".png"
+        );
+
+        return resourceManager.getResource(textureFile)
+                .map(resource -> {
+                    SpriteContents contents = SpriteLoader.loadSprite(
+                            spriteId(originalSpriteId), resource
+                    );
+                    if (contents != null) {
+                        SoulFirePalette.recolor(contents.getOriginalImage());
+                    }
+                    return contents;
+                }).orElse(null);
+    }
+
+    /*
     public static SpriteContents spriteRecolor(
             ResourceManager resourceManager,
             SpriteResourceLoader spriteLoader,
@@ -109,6 +132,8 @@ public final class SoulFireTextures {
                     return new SpriteContents(id, size, image, metadata);
                 })).orElse(null);
     }
+
+     */
 
     public static final List<String> BLOCK_ITEM_SPRITES = List.of(
             "irons_spellbooks:item/scroll_fire"

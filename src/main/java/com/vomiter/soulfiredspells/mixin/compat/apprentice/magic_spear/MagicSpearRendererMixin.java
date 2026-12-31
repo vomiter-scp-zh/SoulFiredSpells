@@ -20,7 +20,7 @@ import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 
-@Mixin(MagicSpearMissileRenderer.class)
+@Mixin(value = MagicSpearMissileRenderer.class, remap = false)
 public class MagicSpearRendererMixin {
     @Shadow
     @Final

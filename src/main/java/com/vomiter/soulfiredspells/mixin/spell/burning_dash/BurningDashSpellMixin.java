@@ -10,7 +10,7 @@ import io.redspace.ironsspellbooks.spells.fire.BurningDashSpell;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 
-@Mixin(BurningDashSpell.class)
+@Mixin(value = BurningDashSpell.class,  remap = false)
 public class BurningDashSpellMixin {
     @WrapOperation(method = "onCast", at = @At(value = "INVOKE", target = "Lio/redspace/ironsspellbooks/capabilities/magic/SyncedSpellData;setSpinAttackType(Lio/redspace/ironsspellbooks/player/SpinAttackType;)V"))
     private void sfs$setSpinType(SyncedSpellData instance, SpinAttackType spinAttackType, Operation<Void> original){

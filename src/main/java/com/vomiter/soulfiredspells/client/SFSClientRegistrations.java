@@ -3,18 +3,18 @@ package com.vomiter.soulfiredspells.client;
 import com.vomiter.soulfiredspells.SoulFiredSpells;
 import net.minecraft.client.resources.model.ModelResourceLocation;
 import net.minecraft.resources.ResourceLocation;
-import net.neoforged.api.distmarker.Dist;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
-import net.neoforged.neoforge.client.event.EntityRenderersEvent;
-import net.neoforged.neoforge.client.event.ModelEvent;
-import net.neoforged.neoforge.client.event.RegisterParticleProvidersEvent;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.client.event.EntityRenderersEvent;
+import net.minecraftforge.client.event.ModelEvent;
+import net.minecraftforge.client.event.RegisterParticleProvidersEvent;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.fml.common.Mod;
+import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
 
-@EventBusSubscriber(modid = SoulFiredSpells.MODID, value = Dist.CLIENT)
+@Mod.EventBusSubscriber(modid = SoulFiredSpells.MODID, value = Dist.CLIENT, bus = Mod.EventBusSubscriber.Bus.MOD)
 public final class SFSClientRegistrations {
-    public static final ModelResourceLocation SOUL_FIRE_SCROLL_MODEL = ModelResourceLocation.standalone(
-            ResourceLocation.fromNamespaceAndPath(SoulFiredSpells.MODID, "item/scroll_soul_fire"));
+    public static final ResourceLocation SOUL_FIRE_SCROLL_MODEL =
+            ResourceLocation.fromNamespaceAndPath(SoulFiredSpells.MODID, "item/scroll_soul_fire");
 
     private SFSClientRegistrations() {}
 
