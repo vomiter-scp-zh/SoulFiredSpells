@@ -25,7 +25,7 @@ public class HeatSurgeSpellMixin {
         original.call(entity, new ShockwaveParticlesPacket(new Vec3(entity.getX(), entity.getY() + (double)0.165F, entity.getZ()), radius, SFSParticles.FIRE_EMITTER.get()));
     }
 
-    @WrapOperation(method = "lambda$onCast$1", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/LivingEntity;setRemainingFireTicks(I)V"))
+    @WrapOperation(method = "lambda$onCast$1", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/LivingEntity;setRemainingFireTicks(I)V", remap = true))
     private void sfs$setFire(LivingEntity instance, int i, Operation<Void> original){
         if (SFSFlag.shouldConvert()){
             FireManager.setOnFire(instance, i / 20, FireManager.SOUL_FIRE_TYPE);

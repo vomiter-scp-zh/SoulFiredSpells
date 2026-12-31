@@ -2,7 +2,6 @@ package com.vomiter.soulfiredspells.mixin.compat.apprentice;
 
 import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
-import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.vomiter.soulfiredspells.common.conversion.SFSFlag;
 import jp.aquafactory.apprenticecodex.spell.combustionjet.CombustionJetWaveEntity;
 import net.minecraft.network.syncher.EntityDataAccessor;
@@ -10,7 +9,6 @@ import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 import org.spongepowered.asm.mixin.Mixin;
@@ -41,11 +39,10 @@ public abstract class CombustionJetWaveEntityMixin extends Entity {
         }
     }
 
-    @WrapOperation(method = "affectEntity", remap = false, at = @At(value = "INVOKE",
-            target = "Lnet/minecraft/world/entity/LivingEntity;setRemainingFireTicks(I)V"))
-    private void sfs$ignite(LivingEntity target, int ticks, Operation<Void> original) {
+    @WrapMethod(method = "affectEntity", remap = false)
+    private void sfs$affectEntity(Entity target, Vec3 movement, Operation<Void> original) {
         try (var ignored = SFSFlag.enter(getEntityData().get(SFS_SOUL))) {
-            original.call(target, ticks);
+            original.call(target, movement);
         }
     }
 
