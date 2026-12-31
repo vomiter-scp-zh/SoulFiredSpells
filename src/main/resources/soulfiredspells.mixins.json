@@ -6,10 +6,6 @@
   "refmap": "soulfiredspells.refmap.json",
   "plugin": "com.vomiter.soulfiredspells.mixin.SFSMixinPlugin",
   "mixins": [
-    "compat.hazen.FieryDaggerProjectileMixin",
-    "compat.hazen.ScorchingBladeMixin",
-    "compat.hazen.ScorchingSlashSpellMixin",
-    "compat.hazen.CinderousStepMixin",
     "compat.apprentice.CatchFlameImpactEntityMixin",
     "compat.apprentice.CombustionJetWaveEntityMixin",
     "compat.apprentice.ThermalProcessThrowerMixin",
@@ -38,8 +34,6 @@
   ],
   "client": [
     "client.FieryDaggerModelMixin",
-    "compat.hazen.client.ScorchingBladeModelMixin",
-    "compat.hazen.client.ScorchingBladeEmissiveMixin",
     "client.AbstractSpellClientMixin",
     "client.ClientLevelMixin",
     "client.ScrollItemRendererMixin",

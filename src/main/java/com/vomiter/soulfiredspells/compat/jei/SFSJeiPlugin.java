@@ -12,67 +12,81 @@ import mezz.jei.api.recipe.RecipeIngredientRole;
 import mezz.jei.api.recipe.category.extensions.vanilla.crafting.ICraftingCategoryExtension;
 import mezz.jei.api.registration.IVanillaCategoryExtensionRegistration;
 import net.minecraft.client.Minecraft;
-import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.item.crafting.CraftingInput;
-import net.minecraft.world.item.crafting.RecipeHolder;
+import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
+import net.minecraftforge.registries.ForgeRegistries;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
+import java.util.Objects;
 
 @JeiPlugin
 public final class SFSJeiPlugin implements IModPlugin {
     @Override
     public ResourceLocation getPluginUid() {
-        return ResourceLocation.fromNamespaceAndPath(SoulFiredSpells.MODID, "jei");
+        return new ResourceLocation(SoulFiredSpells.MODID, "jei");
     }
 
     @Override
     public void registerVanillaCategoryExtensions(IVanillaCategoryExtensionRegistration registration) {
-        registration.getCraftingCategory().addExtension(SoulFlameExtractionRecipe.class, new ExtractionExtension());
+        registration.getCraftingCategory().addCategoryExtension(SoulFlameExtractionRecipe.class, ExtractionExtension::new);
     }
 
-    private static final class ExtractionExtension implements ICraftingCategoryExtension<SoulFlameExtractionRecipe> {
+    private static final class ExtractionExtension implements ICraftingCategoryExtension {
+        private final SoulFlameExtractionRecipe recipe;
+
+        private ExtractionExtension(SoulFlameExtractionRecipe recipe) {
+            this.recipe = recipe;
+        }
+
         @Override
-        public void setRecipe(RecipeHolder<SoulFlameExtractionRecipe> holder, IRecipeLayoutBuilder builder,
-                              ICraftingGridHelper grid, IFocusGroup focuses) {
+        public ResourceLocation getRegistryName() {
+            return recipe.getId();
+        }
+
+        @Override
+        public void setRecipe(IRecipeLayoutBuilder builder, ICraftingGridHelper grid, IFocusGroup focuses) {
             var level = Minecraft.getInstance().level;
-            var registries = level.registryAccess();
-            var enchantments = registries.registryOrThrow(Registries.ENCHANTMENT);
-            var recipe = holder.value();
             var amber = new ItemStack(SFSItems.EMPTY_SOUL_FLAME_AMBER.get());
             List<ItemStack> sources = new ArrayList<>();
+            List<Enchantment> enchantments = List.of(
+                            SoulFlameExtractionRecipe.SOUL_FIRE_ASPECT, SoulFlameExtractionRecipe.SOUL_FLAME)
+                    .stream()
+                    .map(key -> ForgeRegistries.ENCHANTMENTS.getValue(key.location()))
+                    .filter(Objects::nonNull)
+                    .toList();
 
-            for (var key : List.of(SoulFlameExtractionRecipe.SOUL_FIRE_ASPECT, SoulFlameExtractionRecipe.SOUL_FLAME)) {
-                enchantments.getHolder(key).ifPresent(enchantment -> {
-                    List<ItemStack> items = new ArrayList<>();
-                    items.add(new ItemStack(Items.ENCHANTED_BOOK));
-                    enchantment.value().definition().supportedItems()
-                            .stream().filter(itemHolder -> itemHolder.getKey().location().getNamespace().equals("minecraft"))
-                            .forEach(item -> items.add(new ItemStack(item)));
-                    for (var item : items) {
-                        for (int rank = enchantment.value().getMinLevel(); rank <= enchantment.value().getMaxLevel(); rank++) {
-                            var stack = item.copy();
-                            int enchantmentLevel = rank;
-                            EnchantmentHelper.updateEnchantments(stack, mutable -> mutable.set(enchantment, enchantmentLevel));
-                            sources.add(stack);
-                        }
+            for (Enchantment enchantment : enchantments) {
+                List<ItemStack> items = new ArrayList<>();
+                items.add(new ItemStack(Items.ENCHANTED_BOOK));
+                ForgeRegistries.ITEMS.getValues().stream()
+                        .filter(item -> ForgeRegistries.ITEMS.getKey(item).getNamespace().equals("minecraft"))
+                        .map(ItemStack::new)
+                        .filter(enchantment::canEnchant)
+                        .forEach(items::add);
+                for (ItemStack item : items) {
+                    for (int rank = enchantment.getMinLevel(); rank <= enchantment.getMaxLevel(); rank++) {
+                        var stack = item.copy();
+                        EnchantmentHelper.setEnchantments(Map.of(enchantment, rank), stack);
+                        sources.add(stack);
                     }
-                });
+                }
             }
 
             // Preserve a focused enchanted item, including any additional enchantments.
             focuses.getItemStackFocuses(RecipeIngredientRole.INPUT)
                     .map(focus -> focus.getTypedValue().getIngredient())
-                    .filter(stack -> recipe.matches(CraftingInput.of(2, 1, List.of(amber, stack)), level))
+                    .filter(stack -> !stack.is(amber.getItem()) && EnchantmentHelper.getEnchantments(stack)
+                            .keySet().stream().anyMatch(enchantments::contains))
                     .map(stack -> stack.copyWithCount(1))
                     .forEach(sources::add);
 
             grid.createAndSetInputs(builder, List.of(List.of(amber), sources), 0, 0);
-            grid.createAndSetOutputs(builder, List.of(recipe.getResultItem(registries)));
+            grid.createAndSetOutputs(builder, List.of(recipe.getResultItem(level.registryAccess())));
         }
     }
 }

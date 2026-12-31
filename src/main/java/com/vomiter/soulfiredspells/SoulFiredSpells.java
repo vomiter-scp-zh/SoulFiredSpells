@@ -3,7 +3,6 @@ package com.vomiter.soulfiredspells;
 import com.mojang.logging.LogUtils;
 import com.vomiter.soulfiredspells.command.SFSDevCommands;
 import com.vomiter.soulfiredspells.common.conversion.SoulConversionHelpers;
-import com.vomiter.soulfiredspells.compat.hazen.HazenCompat;
 import com.vomiter.soulfiredspells.config.SFSClientConfig;
 import com.vomiter.soulfiredspells.config.SFSServerConfig;
 import com.vomiter.soulfiredspells.data.SFSData;
@@ -26,7 +25,6 @@ public final class SoulFiredSpells {
         context.registerConfig(ModConfig.Type.SERVER, SFSServerConfig.SPEC);
         context.registerConfig(ModConfig.Type.CLIENT, SFSClientConfig.SPEC);
         SFSRegistries.register(modBus);
-        HazenCompat.init(modBus);
         modBus.addListener(SFSData::gather);
         MinecraftForge.EVENT_BUS.addListener(SoulConversionHelpers::onChangeCurios);
         MinecraftForge.EVENT_BUS.addListener(SoulConversionHelpers::onSoulSpellDamage);

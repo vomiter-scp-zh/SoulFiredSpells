@@ -173,12 +173,8 @@ dependencies {
     implementation fg.deobf('curse.maven:gtbcs-spelllib-1194714:10374189')
     implementation fg.deobf('curse.maven:apprentices-codex-1450885:10435951')
 
-    // Hazen's Forge release is the older Watered Down Edition.
-    compileOnly fg.deobf('curse.maven:hazen-n-stuff-1231627:7501581')
-    // HazenTouvelib has no Forge 1.20.1 release.
-    // compileOnly fg.deobf('maven.modrinth:hazentouvelib:YX7dC2gE')
+    // Hazen's Forge Watered Down Edition adds no custom spells; keep it for coexistence testing.
     localRuntime fg.deobf('curse.maven:hazen-n-stuff-1231627:7501581')
-    // localRuntime fg.deobf('maven.modrinth:hazentouvelib:YX7dC2gE')
     localRuntime fg.deobf('curse.maven:azurelib-817423:8267364')
     localRuntime fg.deobf('curse.maven:aces-spell-utils-1299492:10050162')
     localRuntime fg.deobf('curse.maven:caelus-308989:5281700')
