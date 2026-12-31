@@ -14,6 +14,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Function;
+import java.util.function.Supplier;
 
 @Mixin(SpriteResourceLoader.class)
 public abstract class SpriteResourceLoaderMixin implements SoulFireTextures.ISprites {
@@ -45,8 +46,7 @@ public abstract class SpriteResourceLoaderMixin implements SoulFireTextures.ISpr
 
     @Inject(method = "list", at = @At("RETURN"), cancellable = true)
     private void sfs$addRecoloredSprites(
-            ResourceManager resourceManager,
-            CallbackInfoReturnable<List<Function<SpriteResourceLoader, SpriteContents>>> cir
+            ResourceManager resourceManager, CallbackInfoReturnable<List<Supplier<SpriteContents>>> cir
     ) {
         List<String> spriteIds;
         if (SOULFIREDSPELLS_PARTICLE_ATLAS_INFO.equals(SOULFIREDSPELLS_SELF_ATLAS_INFO)) {
@@ -57,8 +57,7 @@ public abstract class SpriteResourceLoaderMixin implements SoulFireTextures.ISpr
             return;
         }
 
-        List<Function<SpriteResourceLoader, SpriteContents>> sprites =
-                new ArrayList<>(cir.getReturnValue());
+        List<Supplier<SpriteContents>> sprites = new ArrayList<>(cir.getReturnValue());
         sprites.addAll(SoulFireTextures.spritesRecolor(resourceManager, spriteIds));
         cir.setReturnValue(sprites);
     }

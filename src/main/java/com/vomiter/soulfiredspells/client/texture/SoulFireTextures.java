@@ -18,6 +18,7 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Function;
+import java.util.function.Supplier;
 
 /** Generated parallel textures*/
 public final class SoulFireTextures {
@@ -84,11 +85,10 @@ public final class SoulFireTextures {
                 SoulFiredSpells.MODID, "soul_fire/" + original.getNamespace() + "/" + original.getPath());
     }
 
-    public static List<Function<SpriteResourceLoader, SpriteContents>> spritesRecolor(
+    public static List<Supplier<SpriteContents>> spritesRecolor(
             ResourceManager resourceManager, List<String> spriteIds) {
         return spriteIds.stream().map(ResourceLocation::parse).map(
-                id -> (Function<SpriteResourceLoader, SpriteContents>)
-                        spriteLoader -> spriteRecolor(resourceManager, id))
+                id -> (Supplier<SpriteContents>) () -> spriteRecolor(resourceManager, id))
                 .toList();
     }
 
