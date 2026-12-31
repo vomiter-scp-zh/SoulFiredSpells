@@ -7,7 +7,7 @@ import com.vomiter.soulfiredspells.common.conversion.SFSFlag;
 import com.vomiter.soulfiredspells.registry.SFSParticles;
 import io.redspace.ironsspellbooks.network.particles.ShockwaveParticlesPacket;
 import io.redspace.ironsspellbooks.spells.fire.HeatSurgeSpell;
-import it.crystalnest.prometheus.api.FireManager;
+import it.crystalnest.soul_fire_d.api.FireManager;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;

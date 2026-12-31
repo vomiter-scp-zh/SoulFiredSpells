@@ -1,14 +1,14 @@
 package com.vomiter.soulfiredspells.config;
 
-import net.neoforged.neoforge.common.ModConfigSpec;
+import net.minecraftforge.common.ForgeConfigSpec;
 
 public final class SFSClientConfig {
-    public static final ModConfigSpec SPEC;
-    public static final ModConfigSpec.BooleanValue RECOLOR_SPELL_ICONS;
-    public static final ModConfigSpec.BooleanValue RECOLOR_SPELL_SCROLLS;
+    public static final ForgeConfigSpec SPEC;
+    public static final ForgeConfigSpec.BooleanValue RECOLOR_SPELL_ICONS;
+    public static final ForgeConfigSpec.BooleanValue RECOLOR_SPELL_SCROLLS;
 
     static {
-        var builder = new ModConfigSpec.Builder();
+        var builder = new ForgeConfigSpec.Builder();
         RECOLOR_SPELL_ICONS = builder
                 .comment("Whether equipped soul flame converters recolor convertible spell icons.")
                 .define("recolorSpellIcons", true);

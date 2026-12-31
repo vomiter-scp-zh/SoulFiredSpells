@@ -8,12 +8,12 @@ import com.vomiter.soulfiredspells.config.SFSClientConfig;
 import com.vomiter.soulfiredspells.config.SFSServerConfig;
 import com.vomiter.soulfiredspells.data.SFSData;
 import com.vomiter.soulfiredspells.registry.SFSRegistries;
-import net.neoforged.bus.api.IEventBus;
-import net.neoforged.fml.ModContainer;
-import net.neoforged.fml.common.Mod;
-import net.neoforged.fml.config.ModConfig;
-import net.neoforged.fml.loading.FMLEnvironment;
-import net.neoforged.neoforge.common.NeoForge;
+import net.minecraftforge.common.MinecraftForge;
+import net.minecraftforge.eventbus.api.IEventBus;
+import net.minecraftforge.fml.common.Mod;
+import net.minecraftforge.fml.config.ModConfig;
+import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
+import net.minecraftforge.fml.loading.FMLEnvironment;
 import org.slf4j.Logger;
 
 @Mod(SoulFiredSpells.MODID)
@@ -21,17 +21,18 @@ public final class SoulFiredSpells {
     public static final String MODID = "soulfiredspells";
     public static final Logger LOGGER = LogUtils.getLogger();
 
-    public SoulFiredSpells(IEventBus modBus, ModContainer container) {
-        container.registerConfig(ModConfig.Type.SERVER, SFSServerConfig.SPEC);
-        container.registerConfig(ModConfig.Type.CLIENT, SFSClientConfig.SPEC);
+    public SoulFiredSpells(FMLJavaModLoadingContext context) {
+        IEventBus modBus = context.getModEventBus();
+        context.registerConfig(ModConfig.Type.SERVER, SFSServerConfig.SPEC);
+        context.registerConfig(ModConfig.Type.CLIENT, SFSClientConfig.SPEC);
         SFSRegistries.register(modBus);
         HazenCompat.init(modBus);
         modBus.addListener(SFSData::gather);
-        NeoForge.EVENT_BUS.addListener(SoulConversionHelpers::onChangeCurios);
-        NeoForge.EVENT_BUS.addListener(SoulConversionHelpers::onSoulSpellDamage);
-        NeoForge.EVENT_BUS.addListener(SoulConversionHelpers::onEntityLeaveLevel);
+        MinecraftForge.EVENT_BUS.addListener(SoulConversionHelpers::onChangeCurios);
+        MinecraftForge.EVENT_BUS.addListener(SoulConversionHelpers::onSoulSpellDamage);
+        MinecraftForge.EVENT_BUS.addListener(SoulConversionHelpers::onEntityLeaveLevel);
         if (!FMLEnvironment.production) {
-            NeoForge.EVENT_BUS.addListener(SFSDevCommands::register);
+            MinecraftForge.EVENT_BUS.addListener(SFSDevCommands::register);
         }
     }
 }

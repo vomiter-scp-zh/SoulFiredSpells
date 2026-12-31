@@ -1,9 +1,10 @@
 package com.vomiter.soulfiredspells.registry;
 
-import com.mojang.serialization.MapCodec;
+import com.mojang.brigadier.StringReader;
+import com.mojang.brigadier.exceptions.CommandSyntaxException;
+import com.mojang.serialization.Codec;
 import com.vomiter.soulfiredspells.SoulFiredSpells;
 import com.vomiter.soulfiredspells.client.texture.SoulFirePalette;
-import io.redspace.ironsspellbooks.api.registry.SchoolRegistry;
 import io.redspace.ironsspellbooks.particle.BlastwaveParticleOptions;
 import io.redspace.ironsspellbooks.particle.FlameStrikeParticleOptions;
 import io.redspace.ironsspellbooks.particle.SparkParticleOptions;
@@ -15,35 +16,44 @@ import net.minecraft.core.particles.ParticleType;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.particles.SimpleParticleType;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.network.RegistryFriendlyByteBuf;
-import net.minecraft.network.codec.StreamCodec;
-import net.neoforged.bus.api.IEventBus;
-import net.neoforged.neoforge.registries.DeferredHolder;
-import net.neoforged.neoforge.registries.DeferredRegister;
+import net.minecraft.network.FriendlyByteBuf;
+import net.minecraftforge.eventbus.api.IEventBus;
+import net.minecraftforge.registries.DeferredRegister;
+import net.minecraftforge.registries.RegistryObject;
 
 public final class SFSParticles {
     private static final DeferredRegister<ParticleType<?>> TYPES =
             DeferredRegister.create(Registries.PARTICLE_TYPE, SoulFiredSpells.MODID);
-    public static final DeferredHolder<ParticleType<?>, SimpleParticleType> DRAGON_FIRE = simple("soul_cast_dragon_fire");
-    public static final DeferredHolder<ParticleType<?>, SimpleParticleType> FIRE_EMITTER = simple("soul_cast_fire_emitter");
-    public static final DeferredHolder<ParticleType<?>, SimpleParticleType> EMBERS = simple("soul_cast_embers");
-    public static final DeferredHolder<ParticleType<?>, SimpleParticleType> FIERY_SMOKE = simple("soul_cast_fiery_smoke");
-    public static final DeferredHolder<ParticleType<?>, SimpleParticleType> FLAME = simple("soul_cast_flame");
-    public static final DeferredHolder<ParticleType<?>, SimpleParticleType> LAVA = simple("soul_cast_lava");
-    public static final DeferredHolder<ParticleType<?>, ParticleType<FlameStrikeParticleOptions>> FLAME_STRIKE =
-            TYPES.register("soul_cast_flame_strike", () -> new ParticleType<FlameStrikeParticleOptions>(false) {
+    public static final RegistryObject<SimpleParticleType> DRAGON_FIRE = simple("soul_cast_dragon_fire");
+    public static final RegistryObject<SimpleParticleType> FIRE_EMITTER = simple("soul_cast_fire_emitter");
+    public static final RegistryObject<SimpleParticleType> EMBERS = simple("soul_cast_embers");
+    public static final RegistryObject<SimpleParticleType> FIERY_SMOKE = simple("soul_cast_fiery_smoke");
+    public static final RegistryObject<SimpleParticleType> FLAME = simple("soul_cast_flame");
+    public static final RegistryObject<SimpleParticleType> LAVA = simple("soul_cast_lava");
+    private static final ParticleOptions.Deserializer<FlameStrikeParticleOptions> SOUL_STRIKE_DESERIALIZER =
+            new ParticleOptions.Deserializer<>() {
                 @Override
-                public MapCodec<FlameStrikeParticleOptions> codec() {
-                    return FlameStrikeParticleOptions.MAP_CODEC.xmap(SoulStrike::new, strike -> strike);
+                public FlameStrikeParticleOptions fromCommand(ParticleType<FlameStrikeParticleOptions> type,
+                                                              StringReader reader) throws CommandSyntaxException {
+                    return new SoulStrike(FlameStrikeParticleOptions.DESERIALIZER.fromCommand(type, reader));
                 }
 
                 @Override
-                public StreamCodec<? super RegistryFriendlyByteBuf, FlameStrikeParticleOptions> streamCodec() {
-                    return FlameStrikeParticleOptions.STREAM_CODEC.map(SoulStrike::new, strike -> strike);
+                public FlameStrikeParticleOptions fromNetwork(ParticleType<FlameStrikeParticleOptions> type,
+                                                              FriendlyByteBuf buf) {
+                    return new SoulStrike(FlameStrikeParticleOptions.DESERIALIZER.fromNetwork(type, buf));
+                }
+            };
+
+    public static final RegistryObject<ParticleType<FlameStrikeParticleOptions>> FLAME_STRIKE =
+            TYPES.register("soul_cast_flame_strike", () -> new ParticleType<FlameStrikeParticleOptions>(false, SOUL_STRIKE_DESERIALIZER) {
+                @Override
+                public Codec<FlameStrikeParticleOptions> codec() {
+                    return FlameStrikeParticleOptions.CODEC.xmap(SoulStrike::new, strike -> strike);
                 }
             });
 
-    private static DeferredHolder<ParticleType<?>, SimpleParticleType> simple(String id) {
+    private static RegistryObject<SimpleParticleType> simple(String id) {
         return TYPES.register(id, () -> new SimpleParticleType(false));
     }
 

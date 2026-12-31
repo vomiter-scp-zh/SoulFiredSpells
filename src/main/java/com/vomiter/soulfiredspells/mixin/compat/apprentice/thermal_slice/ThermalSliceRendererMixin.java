@@ -25,7 +25,7 @@ public abstract class ThermalSliceRendererMixin {
     }
 
     @WrapOperation(
-            method = "renderRecursively(Lcom/mojang/blaze3d/vertex/PoseStack;Ljp/aquafactory/apprenticecodex/spell/thermalslice/ThermalSliceKatanaEntity;Lsoftware/bernie/geckolib/cache/object/GeoBone;Lnet/minecraft/client/renderer/RenderType;Lnet/minecraft/client/renderer/MultiBufferSource;Lcom/mojang/blaze3d/vertex/VertexConsumer;ZFIII)V",
+            method = "renderRecursively(Lcom/mojang/blaze3d/vertex/PoseStack;Ljp/aquafactory/apprenticecodex/spell/thermalslice/ThermalSliceKatanaEntity;Lsoftware/bernie/geckolib/cache/object/GeoBone;Lnet/minecraft/client/renderer/RenderType;Lnet/minecraft/client/renderer/MultiBufferSource;Lcom/mojang/blaze3d/vertex/VertexConsumer;ZFIIFFFF)V",
             at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/RenderType;entityTranslucent(Lnet/minecraft/resources/ResourceLocation;)Lnet/minecraft/client/renderer/RenderType;")
     )
     private RenderType sfs$thermalBladeTexture(

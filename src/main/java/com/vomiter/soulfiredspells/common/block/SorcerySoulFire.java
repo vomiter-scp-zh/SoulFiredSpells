@@ -2,8 +2,8 @@ package com.vomiter.soulfiredspells.common.block;
 
 import com.vomiter.soulfiredspells.config.SFSServerConfig;
 import com.vomiter.soulfiredspells.registry.SFSBlockTags;
-import it.crystalnest.prometheus.api.FireManager;
-import it.crystalnest.prometheus.api.type.FireTypeChanger;
+import it.crystalnest.soul_fire_d.api.FireManager;
+import it.crystalnest.soul_fire_d.api.type.FireTypeChanger;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;

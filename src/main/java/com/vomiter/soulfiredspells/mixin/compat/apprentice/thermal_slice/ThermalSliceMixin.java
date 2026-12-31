@@ -37,8 +37,8 @@ public abstract class ThermalSliceMixin extends Entity implements ICompatEntityS
 
 
     @Inject(method = "defineSynchedData", at = @At("TAIL"))
-    private void sfs$defineData(SynchedEntityData.Builder builder, CallbackInfo ci) {
-        builder.define(SFS_SOUL, false);
+    private void sfs$defineData(CallbackInfo ci) {
+        entityData.define(SFS_SOUL, false);
     }
 
     @WrapMethod(method = "spawnRemovalLineParticle", remap = false)

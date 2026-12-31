@@ -33,8 +33,8 @@ public abstract class CatchFlameImpactEntityMixin extends Entity {
     }
 
     @Inject(method = "defineSynchedData", at = @At("TAIL"))
-    private void sfs$defineData(SynchedEntityData.Builder builder, CallbackInfo ci) {
-        builder.define(SFS_SOUL, false);
+    private void sfs$defineData(CallbackInfo ci) {
+        entityData.define(SFS_SOUL, false);
     }
 
     @Inject(method = "<init>", at = @At("RETURN"))

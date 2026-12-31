@@ -3,7 +3,7 @@ package com.vomiter.soulfiredspells.mixin.core;
 import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.vomiter.soulfiredspells.common.conversion.SFSFlag;
-import it.crystalnest.prometheus.api.FireManager;
+import it.crystalnest.soul_fire_d.api.FireManager;
 import it.crystalnest.prometheus.api.type.FireTypeChanger;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.level.Level;

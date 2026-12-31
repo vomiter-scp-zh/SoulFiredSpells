@@ -3,7 +3,6 @@ package com.vomiter.soulfiredspells.mixin.client;
 import com.vomiter.soulfiredspells.client.texture.SoulFireTextures;
 import net.minecraft.client.renderer.texture.SpriteContents;
 import net.minecraft.client.renderer.texture.atlas.SpriteResourceLoader;
-import net.minecraft.client.renderer.texture.atlas.SpriteSourceList;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.packs.resources.ResourceManager;
 import org.spongepowered.asm.mixin.Mixin;
@@ -16,7 +15,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Function;
 
-@Mixin(SpriteSourceList.class)
+@Mixin(SpriteResourceLoader.class)
 public abstract class SpriteResourceLoaderMixin implements SoulFireTextures.ISprites {
     @Unique
     private static final ResourceLocation SOULFIREDSPELLS_BLOCK_ATLAS_INFO =
@@ -38,7 +37,7 @@ public abstract class SpriteResourceLoaderMixin implements SoulFireTextures.ISpr
     private static void sfs$markAtlasLoader(
             ResourceManager resourceManager,
             ResourceLocation atlasInfoId,
-            CallbackInfoReturnable<SpriteSourceList> cir
+            CallbackInfoReturnable<SpriteResourceLoader> cir
     ) {
         var self = (SoulFireTextures.ISprites)cir.getReturnValue();
         self.soulFiredSpells$setId(atlasInfoId);

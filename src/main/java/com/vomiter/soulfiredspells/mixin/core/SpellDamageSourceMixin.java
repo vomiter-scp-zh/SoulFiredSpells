@@ -4,7 +4,7 @@ import com.vomiter.soulfiredspells.common.conversion.ISpellDamageTypeWithFireTyp
 import com.vomiter.soulfiredspells.common.conversion.SFSFlag;
 import io.redspace.ironsspellbooks.api.spells.AbstractSpell;
 import io.redspace.ironsspellbooks.damage.SpellDamageSource;
-import it.crystalnest.prometheus.api.FireManager;
+import it.crystalnest.soul_fire_d.api.FireManager;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.phys.Vec3;

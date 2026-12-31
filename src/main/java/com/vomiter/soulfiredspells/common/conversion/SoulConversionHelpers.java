@@ -14,7 +14,7 @@ import io.redspace.ironsspellbooks.api.util.Utils;
 import io.redspace.ironsspellbooks.damage.ISSDamageTypes;
 import io.redspace.ironsspellbooks.damage.SpellDamageSource;
 import io.redspace.ironsspellbooks.player.SpinAttackType;
-import it.crystalnest.prometheus.api.FireManager;
+import it.crystalnest.soul_fire_d.api.FireManager;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
@@ -25,8 +25,8 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.neoforged.neoforge.event.entity.EntityLeaveLevelEvent;
-import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
+import net.minecraftforge.event.entity.EntityLeaveLevelEvent;
+import net.minecraftforge.event.entity.living.LivingHurtEvent;
 import top.theillusivec4.curios.api.CuriosApi;
 import top.theillusivec4.curios.api.SlotResult;
 import top.theillusivec4.curios.api.event.CurioChangeEvent;
@@ -93,7 +93,7 @@ public final class SoulConversionHelpers {
                 && !SFSServerConfig.CONVERTIBLE_FIRE_MAGIC_BLACKLIST.get().contains(id);
     }
 
-    public static void onSoulSpellDamage(LivingIncomingDamageEvent event) {
+    public static void onSoulSpellDamage(LivingHurtEvent event) {
         var source = event.getSource();
         boolean soulSpell = source instanceof SpellDamageSource spellDamage
                 && spellDamage.spell().getSchoolType() == SchoolRegistry.FIRE.get()
@@ -123,20 +123,21 @@ public final class SoulConversionHelpers {
 
     /** Records a replacement only after it was admitted to this server level. */
     public static void recordEntityConversion(ServerLevel level, Entity original, Entity converted) {
-        level.getData(SFSRegistries.CONVERTED_ENTITIES).put(original.getUUID(), converted);
+        level.getCapability(SFSRegistries.CONVERTED_ENTITIES)
+                .ifPresent(data -> data.entities().put(original.getUUID(), converted));
     }
 
     /** Looks up a live replacement in the same level using the original UUID. */
     public static Optional<Entity> findConvertedEntity(ServerLevel level, UUID originalId) {
-        return level.getExistingData(SFSRegistries.CONVERTED_ENTITIES)
-                .map(entities -> entities.get(originalId))
+        return level.getCapability(SFSRegistries.CONVERTED_ENTITIES).resolve()
+                .map(data -> data.entities().get(originalId))
                 .filter(entity -> !entity.isRemoved());
     }
 
     public static void onEntityLeaveLevel(EntityLeaveLevelEvent event) {
         if (event.getLevel() instanceof ServerLevel level && event.getEntity() instanceof IEntityInheritor) {
-            level.getExistingData(SFSRegistries.CONVERTED_ENTITIES)
-                    .ifPresent(entities -> entities.values().removeIf(entity -> entity == event.getEntity()));
+            level.getCapability(SFSRegistries.CONVERTED_ENTITIES)
+                    .ifPresent(data -> data.entities().values().removeIf(entity -> entity == event.getEntity()));
         }
     }
 

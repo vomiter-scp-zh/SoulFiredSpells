@@ -50,7 +50,7 @@ public class MagicSpearRendererMixin {
         }
     }
 
-    @WrapOperation(method = "renderRecursively(Lcom/mojang/blaze3d/vertex/PoseStack;Ljp/aquafactory/apprenticecodex/spell/magicspear/MagicSpearMissileEntity;Lsoftware/bernie/geckolib/cache/object/GeoBone;Lnet/minecraft/client/renderer/RenderType;Lnet/minecraft/client/renderer/MultiBufferSource;Lcom/mojang/blaze3d/vertex/VertexConsumer;ZFIII)V", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/MultiBufferSource;getBuffer(Lnet/minecraft/client/renderer/RenderType;)Lcom/mojang/blaze3d/vertex/VertexConsumer;"))
+    @WrapOperation(method = "renderRecursively(Lcom/mojang/blaze3d/vertex/PoseStack;Ljp/aquafactory/apprenticecodex/spell/magicspear/MagicSpearMissileEntity;Lsoftware/bernie/geckolib/cache/object/GeoBone;Lnet/minecraft/client/renderer/RenderType;Lnet/minecraft/client/renderer/MultiBufferSource;Lcom/mojang/blaze3d/vertex/VertexConsumer;ZFIIFFFF)V", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/MultiBufferSource;getBuffer(Lnet/minecraft/client/renderer/RenderType;)Lcom/mojang/blaze3d/vertex/VertexConsumer;"))
     private VertexConsumer sfs$getBuffer(MultiBufferSource instance, RenderType renderType, Operation<VertexConsumer> original, @Local(argsOnly = true) MagicSpearMissileEntity entity){
         if (renderType == emissiveRenderType && ((ICompatEntitySoulMarker)entity).sfs$isSoul()){
             if (sfs$emissiveRenderType == null){

@@ -8,9 +8,9 @@ import net.minecraft.world.level.block.Block;
 
 public final class SFSBlockTags {
     public static final TagKey<Block> CONVERT_TO_SOUL_SAND = TagKey.create(
-            Registries.BLOCK, ResourceLocation.fromNamespaceAndPath(SoulFiredSpells.MODID, "convert_to_soul_sand"));
+            Registries.BLOCK, new ResourceLocation(SoulFiredSpells.MODID, "convert_to_soul_sand"));
     public static final TagKey<Block> CONVERT_TO_SOUL_SOIL = TagKey.create(
-            Registries.BLOCK, ResourceLocation.fromNamespaceAndPath(SoulFiredSpells.MODID, "convert_to_soul_soil"));
+            Registries.BLOCK, new ResourceLocation(SoulFiredSpells.MODID, "convert_to_soul_soil"));
 
     private SFSBlockTags() {}
 }

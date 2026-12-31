@@ -21,44 +21,44 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
-import net.neoforged.bus.api.IEventBus;
-import net.neoforged.neoforge.registries.DeferredHolder;
-import net.neoforged.neoforge.registries.DeferredRegister;
+import net.minecraftforge.eventbus.api.IEventBus;
+import net.minecraftforge.registries.DeferredRegister;
+import net.minecraftforge.registries.RegistryObject;
 
 public final class SFSEntities {
     private static final DeferredRegister<EntityType<?>> TYPES = DeferredRegister.create(Registries.ENTITY_TYPE, SoulFiredSpells.MODID);
     private static final Map<Supplier<? extends EntityType<?>>, Supplier<? extends EntityType<?>>> TYPES_BY_ORIGINAL = new LinkedHashMap<>();
 
-    public static final DeferredHolder<EntityType<?>, EntityType<FireboltProjectile>> SOUL_FIREBOLT =
+    public static final RegistryObject<EntityType<FireboltProjectile>> SOUL_FIREBOLT =
             add("firebolt", EntityRegistry.FIREBOLT_PROJECTILE, SoulFireboltProjectile::new, .5F, .5F, 64);
 
-    public static final DeferredHolder<EntityType<?>, EntityType<FireArrowProjectile>> SOUL_FIRE_ARROW =
+    public static final RegistryObject<EntityType<FireArrowProjectile>> SOUL_FIRE_ARROW =
             add("fire_arrow", EntityRegistry.FIRE_ARROW_PROJECTILE, SoulFireArrowProjectile::new, .8F, .8F, 64);
 
-    public static final DeferredHolder<EntityType<?>, EntityType<SmallMagicFireball>> SOUL_SMALL_FIREBALL =
+    public static final RegistryObject<EntityType<SmallMagicFireball>> SOUL_SMALL_FIREBALL =
             add("small_fireball", EntityRegistry.SMALL_FIREBALL_PROJECTILE, SoulSmallMagicFireball::new, .5F, .5F, 64);
 
-    public static final DeferredHolder<EntityType<?>, EntityType<MagicFireball>> SOUL_FIREBALL =
+    public static final RegistryObject<EntityType<MagicFireball>> SOUL_FIREBALL =
             add("fireball", EntityRegistry.MAGIC_FIREBALL, SoulMagicFireball::new, 1, 1, 4);
 
-    public static final DeferredHolder<EntityType<?>, EntityType<FireBreathProjectile>> SOUL_FIRE_BREATH =
+    public static final RegistryObject<EntityType<FireBreathProjectile>> SOUL_FIRE_BREATH =
             add("fire_breath", EntityRegistry.FIRE_BREATH_PROJECTILE, SoulFireBreathProjectile::new, 1, 1, 64);
 
-    public static final DeferredHolder<EntityType<?>, EntityType<FireBomb>> SOUL_MAGMA_BALL =
+    public static final RegistryObject<EntityType<FireBomb>> SOUL_MAGMA_BALL =
             add("magma_ball", EntityRegistry.FIRE_BOMB, SoulFireBomb::new, .75F, .75F, 64);
 
-    public static final DeferredHolder<EntityType<?>, EntityType<FireField>> SOUL_FIRE_FIELD =
+    public static final RegistryObject<EntityType<FireField>> SOUL_FIRE_FIELD =
             add("fire_field", EntityRegistry.FIRE_FIELD, SoulFireField::new, 4, 1.2F, 64);
 
-    public static final DeferredHolder<EntityType<?>, EntityType<FireEruptionAoe>> SOUL_FIRE_ERUPTION =
+    public static final RegistryObject<EntityType<FireEruptionAoe>> SOUL_FIRE_ERUPTION =
             add("fire_eruption", EntityRegistry.FIRE_ERUPTION_AOE, SoulFireEruptionAOE::new, 4, .8F, 64);
 
-    public static final DeferredHolder<EntityType<?>, EntityType<WallOfFireEntity>> SOUL_WALL_OF_FIRE =
+    public static final RegistryObject<EntityType<WallOfFireEntity>> SOUL_WALL_OF_FIRE =
             add("wall_of_fire", EntityRegistry.WALL_OF_FIRE_ENTITY, SoulWallOfFireEntity::new, 10, 1, 64);
 
     private SFSEntities() {}
 
-    private static <T extends Entity> DeferredHolder<EntityType<?>, EntityType<T>> add(String originalPath, Supplier<EntityType<T>> original,
+    private static <T extends Entity> RegistryObject<EntityType<T>> add(String originalPath, Supplier<EntityType<T>> original,
             EntityType.EntityFactory<T> factory, float width, float height, int tracking) {
         String path = "soul_" + originalPath;
         var soul = TYPES.register(path, () ->

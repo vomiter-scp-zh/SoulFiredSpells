@@ -39,8 +39,8 @@ public abstract class ThermalProcessThrowerMixin extends Entity implements IComp
 
 
     @Inject(method = "defineSynchedData", at = @At("TAIL"))
-    private void sfs$defineData(SynchedEntityData.Builder builder, CallbackInfo ci) {
-        builder.define(SFS_SOUL, false);
+    private void sfs$defineData(CallbackInfo ci) {
+        entityData.define(SFS_SOUL, false);
     }
 
     @Inject(method = "<init>(Lnet/minecraft/world/entity/EntityType;Lnet/minecraft/world/level/Level;Lnet/minecraft/world/entity/LivingEntity;)V", at = @At("RETURN"))
@@ -49,10 +49,10 @@ public abstract class ThermalProcessThrowerMixin extends Entity implements IComp
     }
 
     @WrapOperation(method = "applyOrUpdateThermalProcessing", remap = false,
-            at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/LivingEntity;igniteForSeconds(F)V", remap = true))
-    private void sfs$ignite(LivingEntity target, float seconds, Operation<Void> original) {
+            at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/LivingEntity;setSecondsOnFire(I)V", remap = true))
+    private void sfs$ignite(LivingEntity instance, int i, Operation<Void> original) {
         try (var ignored = SFSFlag.enter(getEntityData().get(SFS_SOUL))) {
-            original.call(target, seconds);
+            original.call(instance, i);
         }
     }
 

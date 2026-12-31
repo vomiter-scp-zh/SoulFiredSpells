@@ -30,8 +30,8 @@ public abstract class CombustionJetWaveEntityMixin extends Entity {
     }
 
     @Inject(method = "defineSynchedData", at = @At("TAIL"))
-    private void sfs$defineData(SynchedEntityData.Builder builder, CallbackInfo ci) {
-        builder.define(SFS_SOUL, false);
+    private void sfs$defineData(CallbackInfo ci) {
+        entityData.define(SFS_SOUL, false);
     }
 
     @Inject(method = "<init>(Lnet/minecraft/world/entity/EntityType;Lnet/minecraft/world/level/Level;)V", at = @At("RETURN"))
