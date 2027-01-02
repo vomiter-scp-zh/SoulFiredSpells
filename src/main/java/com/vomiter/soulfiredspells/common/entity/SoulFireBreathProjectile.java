@@ -25,7 +25,7 @@ public class SoulFireBreathProjectile extends FireBreathProjectile implements IE
             setDamage(accessor.sfs$getDamage());
 
             if (breathProjectile.getOwner() != null && breathProjectile.getOwner() instanceof ServerPlayer serverPlayer){
-                MagicData data = new MagicData(serverPlayer);
+                MagicData data = MagicData.getPlayerMagicData(serverPlayer);
                 data.setAdditionalCastData(new EntityCastData(this));
             }
         }
